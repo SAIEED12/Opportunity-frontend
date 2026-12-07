@@ -1,0 +1,146 @@
+@import "@fontsource-variable/oswald";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-marigold: var(--marigold);
+  --color-crimson: var(--crimson);
+  --color-moss: var(--moss);
+  --color-paper: var(--paper);
+
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald Variable", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --ink: #10362f;
+  --paper: #f1f4ef;
+  --marigold: #e3a13a;
+  --crimson: #b8454c;
+  --moss: #6e9c8a;
+
+  --background: #f1f4ef;
+  --foreground: #14231f;
+  --card: #fbfcfa;
+  --card-foreground: #14231f;
+  --popover: #fbfcfa;
+  --popover-foreground: #14231f;
+  --primary: #10362f;
+  --primary-foreground: #f6f7f3;
+  --secondary: #e4e9e2;
+  --secondary-foreground: #10362f;
+  --muted: #e9ede7;
+  --muted-foreground: #5c6b65;
+  --accent: #f4e6cc;
+  --accent-foreground: #6b4a12;
+  --destructive: #b8454c;
+  --border: #d6ddd4;
+  --input: #c9d2c8;
+  --ring: #6e9c8a;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+}
+
+@layer utilities {
+  /* Small uppercase label used for metadata and section eyebrows. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Ticket-stub card: left spine + dotted perforation. */
+  .stub {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--spine, var(--ink));
+    border-radius: var(--radius);
+  }
+  .stub::after {
+    content: "";
+    position: absolute;
+    inset-block: 0.75rem;
+    inset-inline-start: -7px;
+    border-left: 1px dotted color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+
+  /* Rotated rubber-stamp badge. */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border: 1.5px double currentColor;
+    border-radius: 3px;
+    transform: rotate(-1.5deg);
+  }
+
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
