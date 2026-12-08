@@ -1,0 +1,57 @@
+{
+  "title": "Choose the visual world",
+  "question": "A safer hand: three familiar directions from the register, plus the category standard set against Bdjobs, LinkedIn and Upwork. Pick one, or re-roll again.",
+  "steer": true,
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "options": [
+    {
+      "id": "grounded-classified",
+      "kind": "grounded",
+      "label": "The Classified Page",
+      "lineage": "the jobs supplement of a Bangla daily newspaper",
+      "thesis": "The board as the classifieds page: every opening a boxed notice under a ruled section.",
+      "palette": ["#ece9e0", "#14140f", "#a33224", "#5b5a52"],
+      "materials": ["newsprint", "column rules", "agate type", "halftone"],
+      "viewport": "A broadsheet front: masthead and dateline, ruled sections for Appointments, Commissions and Organizations, boxed notices, and a classified-index search line that works.",
+      "risk": "Closest to the printed-paper world being replaced; can read as nostalgia rather than a system.",
+      "html": ".impeccable/mocks/decision/classified.html"
+    },
+    {
+      "id": "grounded-covers",
+      "kind": "grounded",
+      "label": "The Cover Shelf",
+      "lineage": "Bengali paperback covers sold at the Ekushey book fair",
+      "thesis": "The board as a book-fair shelf: every posting is a title with a cover you can read at a glance.",
+      "palette": ["#f6f2e6", "#d84b2f", "#1b4d3e", "#e8b31f"],
+      "materials": ["matte cover stock", "keyline frames", "letterpress blocks"],
+      "viewport": "A shelf of covers: the lead job as a full cover, organizations as smaller covers, an empty cover for briefs, and a cover-index search that works.",
+      "risk": "Covers invite the cream-and-serif default, and a shelf can turn decorative without a working index.",
+      "html": ".impeccable/mocks/decision/covers.html"
+    },
+    {
+      "id": "grounded-scorecard",
+      "kind": "grounded",
+      "label": "The Scorecard",
+      "lineage": "cricket scorecards and the roadside chalk scoreboard",
+      "thesis": "The board as a scorecard: two sides, one running record, every status an entry in the innings.",
+      "palette": ["#1d3b2c", "#f2efe4", "#b33a2a", "#e0b13c"],
+      "materials": ["chalk on board", "printed scorecard", "stencil numerals"],
+      "viewport": "A scoreboard head with live counts as the score, entries as batting rows with status in the innings column, and a query field for the scorecard.",
+      "risk": "The sporting metaphor can overpower hiring and read as a contest rather than a marketplace.",
+      "html": ".impeccable/mocks/decision/scorecard.html"
+    }
+  ],
+  "canonCard": {
+    "kind": "canon",
+    "label": "The category standard",
+    "lineage": "the craft bar set by Bdjobs, LinkedIn and Upwork",
+    "thesis": "What this category ships, executed impeccably.",
+    "palette": ["#ffffff", "#111827", "#2563eb"],
+    "materials": ["clean grid", "product photography"],
+    "viewport": "The arrangement a visitor expects, at full craft.",
+    "risk": "Indistinguishable from the competition by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  }
+}

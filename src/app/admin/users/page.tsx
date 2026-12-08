@@ -12,7 +12,7 @@ import { UserRoleForm } from "@/components/admin/user-role-form";
 import { Alert } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Admin · Users" };
 
@@ -50,7 +50,7 @@ export default async function AdminUsersPage({
               : "Users could not be loaded."}
           </p>
         </div>
-        <StatusStamp status="ADMIN" label="Admin only" />
+        <StatusBadge status="ADMIN" label="Admin only" />
       </header>
 
       <div className="mt-4 space-y-3">

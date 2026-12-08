@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 function hrefFor(
@@ -44,7 +44,7 @@ export function Pagination({
     >
       <p className="eyebrow text-muted-foreground">
         Page {page} of {totalPages}
-        {typeof total === "number" ? ` · ${total} results` : ""}
+        {typeof total === "number" ? ` Â· ${total} results` : ""}
       </p>
       <div className="flex items-center gap-1">
         <PageLink
@@ -55,7 +55,7 @@ export function Pagination({
         {pages.map((p, index) => (
           <span key={p} className="flex items-center gap-1">
             {index > 0 && p - pages[index - 1] > 1 && (
-              <span className="px-1 text-xs text-muted-foreground">…</span>
+              <span className="px-1 text-xs text-muted-foreground">â€¦</span>
             )}
             <Link
               href={hrefFor(basePath, params, p)}
@@ -63,7 +63,7 @@ export function Pagination({
               className={cn(
                 "flex h-8 min-w-8 items-center justify-center rounded-md border px-2 font-mono text-xs transition-colors",
                 p === page
-                  ? "border-ink bg-ink text-primary-foreground"
+                  ? "border-ink bg-primary text-primary-foreground"
                   : "border-border bg-card hover:bg-muted",
               )}
             >

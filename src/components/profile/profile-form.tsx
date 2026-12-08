@@ -55,7 +55,7 @@ export function ProfileForm({
         <Input
           id="location"
           name="location"
-          placeholder="Dhaka, Bangladesh"
+          placeholder="City, Country"
           defaultValue={state.values?.location ?? defaults.location}
           aria-invalid={Boolean(state.fieldErrors?.location)}
         />

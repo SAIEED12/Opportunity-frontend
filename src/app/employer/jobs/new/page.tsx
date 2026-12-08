@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -53,7 +53,7 @@ export default async function NewJobPage() {
             </p>
             <Link
               href="/organization"
-              className="mt-3 inline-flex h-9 items-center rounded-md bg-ink px-3 text-sm font-medium text-primary-foreground hover:bg-ink/90"
+              className="mt-3 inline-flex h-9 items-center rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               Go to organization
             </Link>

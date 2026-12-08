@@ -8,7 +8,7 @@ import { getSession, primaryRole } from "@/lib/session";
 import type { Application, Job, Organization, Project, Proposal } from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
 import { Alert } from "@/components/ui/alert";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -86,7 +86,7 @@ export default async function DashboardPage({
             Signed in as {session.user.email}
           </p>
         </div>
-        <StatusStamp status={role} label={humanize(role)} />
+        <StatusBadge status={role} label={humanize(role)} />
       </header>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2">

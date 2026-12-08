@@ -1,6 +1,6 @@
 import { formatDateTime, humanize } from "@/lib/format";
 import type { ApplicationStatusHistory } from "@/lib/types";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export function StatusTimeline({ history }: { history: ApplicationStatusHistory[] }) {
   if (!history || history.length === 0) {
@@ -17,10 +17,10 @@ export function StatusTimeline({ history }: { history: ApplicationStatusHistory[
         <li key={entry.id} className="relative">
           <span
             aria-hidden
-            className="absolute top-1 -left-[26px] size-2.5 rounded-full border-2 border-card bg-ink"
+            className="absolute top-1 -left-[26px] size-2.5 rounded-full border-2 border-card bg-primary"
           />
           <div className="flex flex-wrap items-center gap-2">
-            <StatusStamp status={entry.toStatus} />
+            <StatusBadge status={entry.toStatus} />
             <span className="font-mono text-[11px] text-muted-foreground">
               {formatDateTime(entry.createdAt)}
             </span>

@@ -11,7 +11,7 @@ import { withdrawApplicationAction } from "@/lib/actions/seeker";
 import { StatusTimeline } from "@/components/seeker/status-timeline";
 import { WithdrawButton } from "@/components/seeker/withdraw-button";
 import { ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Application" };
 
@@ -77,7 +77,7 @@ export default async function ApplicationDetailPage({
 
       <header className="mt-4 border-b border-border pb-5">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusStamp status={application.status} />
+          <StatusBadge status={application.status} />
           <span className="eyebrow text-muted-foreground">
             Applied {formatDateTime(application.createdAt)}
           </span>

@@ -6,11 +6,11 @@ import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: {
-    default: "Opportunity | Jobs and freelance work in Bangladesh",
+    default: "Opportunity | Jobs and freelance work worldwide",
     template: "%s | Opportunity",
   },
   description:
-    "One platform for job vacancies and freelance projects in Bangladesh: browse, apply, hire and track every application in one place.",
+    "One platform for job vacancies and freelance projects worldwide: browse, apply, hire and track every application in one place.",
 };
 
 export default function RootLayout({

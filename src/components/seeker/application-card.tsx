@@ -1,22 +1,18 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Briefcase, CalendarDays, MapPin } from "lucide-react";
 
 import { formatDate, humanize } from "@/lib/format";
 import type { Application } from "@/lib/types";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export function ApplicationCard({ application }: { application: Application }) {
   const job = application.job;
 
   return (
-    <article
-      className="stub flex flex-col p-4 transition-shadow hover:shadow-sm"
-      style={{ "--spine": "var(--ink)" } as CSSProperties}
-    >
+    <article className="flex flex-col rounded-lg border border-border bg-card p-4 transition-shadow hover:shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <p className="eyebrow text-muted-foreground">Application</p>
-        <StatusStamp status={application.status} />
+        <StatusBadge status={application.status} />
       </div>
       <h3 className="mt-1.5 text-xl leading-tight text-ink">
         <Link

@@ -12,7 +12,7 @@ import { closeProjectAction } from "@/lib/actions/projects";
 import { ProjectForm } from "@/components/employer/project-form";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Manage project" };
 
@@ -77,8 +77,8 @@ export default async function EmployerProjectDetailPage({
       <header className="mt-3 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <StatusStamp status={project.status} />
-            <StatusStamp status={project.projectType} label={humanize(project.projectType)} />
+            <StatusBadge status={project.status} />
+            <StatusBadge status={project.projectType} label={humanize(project.projectType)} />
           </div>
           <h1 className="mt-2 text-4xl leading-tight text-ink">{project.title}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
@@ -140,7 +140,7 @@ export default async function EmployerProjectDetailPage({
                         {formatDateTime(proposal.createdAt)}
                       </p>
                     </div>
-                    <StatusStamp status={proposal.status} />
+                    <StatusBadge status={proposal.status} />
                   </div>
                   <p className="mt-1 font-display text-lg text-ink">
                     {formatMoney(proposal.proposedAmount, proposal.project.currency)}

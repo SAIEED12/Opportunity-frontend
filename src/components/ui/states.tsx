@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { CircleDashed } from "lucide-react";
+
 import { cn } from "@/lib/utils";
 
 export function EmptyState({
@@ -15,16 +17,21 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card/60 px-6 py-14 text-center",
+        "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-card/60 px-6 py-14 text-center shadow-soft",
         className,
       )}
     >
-      <span aria-hidden className="mb-1 text-2xl text-marigold">◌</span>
-      <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+      <span
+        aria-hidden
+        className="mb-1 grid size-10 place-items-center rounded-full bg-accent text-accent-foreground"
+      >
+        <CircleDashed className="size-5" strokeWidth={1.75} />
+      </span>
+      <h3 className="text-h3 text-ink">{title}</h3>
       {description && (
-        <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{description}</p>
+        <p className="measure text-small text-muted-foreground">{description}</p>
       )}
-      {action && <div className="mt-2">{action}</div>}
+      {action && <div className="mt-3">{action}</div>}
     </div>
   );
 }
@@ -44,17 +51,17 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "rounded-lg border border-crimson/30 bg-crimson/5 px-6 py-10 text-center",
+        "rounded-lg border border-crimson/30 bg-crimson/5 px-6 py-10 text-center shadow-soft",
         className,
       )}
     >
-      <h3 className="text-lg font-semibold text-crimson">{title}</h3>
+      <h3 className="text-h3 text-crimson">{title}</h3>
       {description && (
-        <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-muted-foreground">
+        <p className="measure mx-auto mt-1.5 text-small text-muted-foreground">
           {description}
         </p>
       )}
-      {action && <div className="mt-3">{action}</div>}
+      {action && <div className="mt-4">{action}</div>}
     </div>
   );
 }

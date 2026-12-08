@@ -13,7 +13,7 @@ type BoundAction = (prev: FormState, formData: FormData) => Promise<FormState>;
 export function ProposalForm({
   action,
   projectType,
-  currency = "BDT",
+  currency,
 }: {
   action: BoundAction;
   projectType: "HOURLY" | "FIXED_PRICE";
@@ -21,6 +21,7 @@ export function ProposalForm({
 }) {
   const [state, formAction] = useActionState(action, emptyFormState);
   const isHourly = projectType === "HOURLY";
+  const currencyHint = currency?.trim() || undefined;
 
   return (
     <form action={formAction} className="space-y-4" noValidate>
@@ -29,7 +30,7 @@ export function ProposalForm({
       <Field
         label={isHourly ? "Total bid" : "Your bid"}
         htmlFor="proposedAmount"
-        hint={currency}
+        hint={currencyHint}
         required
         error={state.fieldErrors?.proposedAmount}
       >
@@ -49,7 +50,7 @@ export function ProposalForm({
         <Field
           label="Hourly rate"
           htmlFor="proposedRate"
-          hint={`${currency} / hour`}
+          hint={currencyHint ? `${currencyHint} / hour` : undefined}
           required
           error={state.fieldErrors?.proposedRate}
         >

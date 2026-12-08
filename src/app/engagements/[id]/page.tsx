@@ -18,7 +18,7 @@ import { MilestoneForm } from "@/components/engagements/milestone-form";
 import { ReviewForm } from "@/components/engagements/review-form";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Engagement" };
 
@@ -89,8 +89,8 @@ export default async function EngagementDetailPage({
       <header className="mt-3 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <StatusStamp status={engagement.status} />
-            <StatusStamp
+            <StatusBadge status={engagement.status} />
+            <StatusBadge
               status={
                 milestones.length > 0 && doneCount === milestones.length
                   ? "COMPLETED"
@@ -131,7 +131,7 @@ export default async function EngagementDetailPage({
               </p>
               <button
                 type="submit"
-                className="h-8 rounded-md bg-ink px-3 text-xs font-medium text-primary-foreground hover:bg-ink/90"
+                className="h-8 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
               >
                 Yes, complete it
               </button>
@@ -196,7 +196,7 @@ export default async function EngagementDetailPage({
                             : ""}
                         </p>
                       </div>
-                      <StatusStamp status={milestone.status} />
+                      <StatusBadge status={milestone.status} />
                     </div>
 
                     {milestone.description && (
@@ -218,7 +218,7 @@ export default async function EngagementDetailPage({
                             <input type="hidden" name="status" value="SUBMITTED" />
                             <button
                               type="submit"
-                              className="h-8 rounded-md bg-ink px-3 text-xs font-medium text-primary-foreground hover:bg-ink/90"
+                              className="h-8 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
                             >
                               Mark submitted
                             </button>
@@ -236,7 +236,7 @@ export default async function EngagementDetailPage({
                               <input type="hidden" name="status" value="DONE" />
                               <button
                                 type="submit"
-                                className="h-8 rounded-md bg-ink px-3 text-xs font-medium text-primary-foreground hover:bg-ink/90"
+                                className="h-8 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
                               >
                                 Mark done
                               </button>

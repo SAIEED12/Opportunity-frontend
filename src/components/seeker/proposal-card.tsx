@@ -1,10 +1,9 @@
-import type { CSSProperties } from "react";
 import { CalendarClock, UserRound } from "lucide-react";
 
 import { formatDate, formatMoney, humanize } from "@/lib/format";
 import { withdrawProposalAction } from "@/lib/actions/seeker";
 import type { Proposal } from "@/lib/types";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { WithdrawButton } from "@/components/seeker/withdraw-button";
 
 export function ProposalCard({ proposal }: { proposal: Proposal }) {
@@ -12,13 +11,10 @@ export function ProposalCard({ proposal }: { proposal: Proposal }) {
   const canWithdraw = proposal.status === "SUBMITTED";
 
   return (
-    <article
-      className="stub flex flex-col p-4"
-      style={{ "--spine": "var(--marigold)" } as CSSProperties}
-    >
+    <article className="flex flex-col rounded-lg border border-border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <p className="eyebrow text-muted-foreground">Proposal</p>
-        <StatusStamp status={proposal.status} />
+        <StatusBadge status={proposal.status} />
       </div>
       <h3 className="mt-1.5 text-xl leading-tight text-ink">{project.title}</h3>
       <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">

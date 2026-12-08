@@ -10,7 +10,7 @@ import { param, type RawSearchParams } from "@/lib/search-params";
 import { verifyOrganizationAction } from "@/lib/actions/admin";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Admin · Organizations" };
 
@@ -41,7 +41,7 @@ export default async function AdminOrganizationsPage({
               : "Organizations could not be loaded."}
           </p>
         </div>
-        <StatusStamp status="ADMIN" label="Admin only" />
+        <StatusBadge status="ADMIN" label="Admin only" />
       </header>
 
       <div className="mt-4 space-y-3">
@@ -67,7 +67,7 @@ export default async function AdminOrganizationsPage({
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-ink font-display text-lg text-primary-foreground">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-primary font-display text-lg text-primary-foreground">
                       {organization.name.slice(0, 1).toUpperCase()}
                     </span>
                     <div className="min-w-0">
@@ -81,9 +81,9 @@ export default async function AdminOrganizationsPage({
                     </div>
                   </div>
                   {organization.isVerified ? (
-                    <StatusStamp status="VERIFIED" />
+                    <StatusBadge status="VERIFIED" />
                   ) : (
-                    <StatusStamp status="PENDING" label="Not verified" />
+                    <StatusBadge status="PENDING" label="Not verified" />
                   )}
                 </div>
 
@@ -101,7 +101,7 @@ export default async function AdminOrganizationsPage({
                     <form action={verifyOrganizationAction.bind(null, organization.id)}>
                       <button
                         type="submit"
-                        className="inline-flex h-8 items-center gap-1.5 rounded-md bg-ink px-3 text-xs font-medium text-primary-foreground hover:bg-ink/90"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-md bg-primary px-3 text-xs font-medium text-primary-foreground hover:bg-primary/90"
                       >
                         <BadgeCheck className="size-3.5" /> Verify
                       </button>

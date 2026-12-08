@@ -11,7 +11,7 @@ import { param, type RawSearchParams } from "@/lib/search-params";
 import { FilterTabs } from "@/components/seeker/filter-tabs";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Engagements" };
 
@@ -120,7 +120,7 @@ export default async function EngagementsPage({
                           · Started {formatDate(engagement.startedAt)}
                         </p>
                       </div>
-                      <StatusStamp status={engagement.status} />
+                      <StatusBadge status={engagement.status} />
                     </div>
 
                     <div className="mt-3 flex items-center justify-between gap-3 border-t border-dashed border-border pt-3 text-xs">

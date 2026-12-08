@@ -4,14 +4,14 @@ import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { formatDate, formatMoney, humanize } from "@/lib/format";
+import { formatDate, formatMoneyRange, humanize } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
 import type { Project } from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
 import { ProjectForm } from "@/components/employer/project-form";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "My projects" };
 
@@ -83,12 +83,12 @@ export default async function EmployerProjectsPage({
           <ul className="grid gap-4 md:grid-cols-2">
             {projects.map((project) => (
               <li key={project.id}>
-                <article className="stub flex flex-col p-4">
+                <article className="rounded-lg border border-border bg-card flex flex-col p-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="eyebrow text-muted-foreground">
                       {humanize(project.projectType)}
                     </p>
-                    <StatusStamp status={project.status} />
+                    <StatusBadge status={project.status} />
                   </div>
                   <h2 className="mt-1.5 text-xl leading-tight text-ink">
                     <Link
@@ -99,8 +99,7 @@ export default async function EmployerProjectsPage({
                     </Link>
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Budget {formatMoney(project.budgetMin, project.currency)}
-                    {project.budgetMax ? ` – ${formatMoney(project.budgetMax, project.currency)}` : "+"}
+                    Budget {formatMoneyRange(project.budgetMin, project.budgetMax, project.currency)}
                     {" · "}Deadline {formatDate(project.deadline)}
                   </p>
                   <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-border pt-3 text-xs">

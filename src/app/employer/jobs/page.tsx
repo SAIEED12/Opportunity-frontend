@@ -12,7 +12,7 @@ import { param, type RawSearchParams } from "@/lib/search-params";
 import { FilterTabs } from "@/components/seeker/filter-tabs";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "My jobs" };
 
@@ -51,7 +51,7 @@ export default async function EmployerJobsPage({
           </Link>
           <Link
             href="/employer/jobs/new"
-            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-ink px-3 text-sm font-medium text-primary-foreground hover:bg-ink/90"
+            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             <Plus className="size-4" /> Post a job
           </Link>
@@ -91,10 +91,10 @@ export default async function EmployerJobsPage({
           <ul className="grid gap-4 md:grid-cols-2">
             {visible.map((job) => (
               <li key={job.id}>
-                <article className="stub flex flex-col p-4">
+                <article className="rounded-lg border border-border bg-card flex flex-col p-4">
                   <div className="flex items-start justify-between gap-3">
                     <p className="eyebrow text-muted-foreground">{humanize(job.jobType)}</p>
-                    <StatusStamp status={job.status} />
+                    <StatusBadge status={job.status} />
                   </div>
                   <h2 className="mt-1.5 text-xl leading-tight text-ink">
                     <Link

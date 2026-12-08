@@ -14,7 +14,7 @@ import { OrganizationForm } from "@/components/organization/organization-form";
 import { OrganizationPicker } from "@/components/organization/organization-picker";
 import { RequestVerification } from "@/components/organization/request-verification";
 import { Alert } from "@/components/ui/alert";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Organization" };
 
@@ -62,7 +62,7 @@ export default async function OrganizationPage({
             Jobs are posted under an organization, and only its owner can publish them.
           </p>
         </div>
-        <StatusStamp status={role} label={humanize(role)} />
+        <StatusBadge status={role} label={humanize(role)} />
       </header>
 
       <div className="mt-4 space-y-3">
@@ -101,7 +101,7 @@ export default async function OrganizationPage({
           <aside className="space-y-4">
             <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
               <div className="flex items-start gap-3">
-                <span className="grid size-12 shrink-0 place-items-center rounded-[3px] bg-ink font-display text-xl text-primary-foreground">
+                <span className="grid size-12 shrink-0 place-items-center rounded-[3px] bg-primary font-display text-xl text-primary-foreground">
                   {org.name.slice(0, 1).toUpperCase()}
                 </span>
                 <div className="min-w-0">
@@ -154,7 +154,7 @@ export default async function OrganizationPage({
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-dashed border-border pt-3">
                 <Link
                   href="/employer/jobs"
-                  className="rounded-md bg-ink px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-ink/90"
+                  className="rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-primary/90"
                 >
                   Manage jobs
                 </Link>
@@ -179,11 +179,11 @@ export default async function OrganizationPage({
               <div className="flex items-center justify-between gap-3">
                 <h2 className="text-xl text-ink">Verification</h2>
                 {org.isVerified ? (
-                  <StatusStamp status="VERIFIED" />
+                  <StatusBadge status="VERIFIED" />
                 ) : verification ? (
-                  <StatusStamp status={verification.status} />
+                  <StatusBadge status={verification.status} />
                 ) : (
-                  <StatusStamp status="PENDING" label="Not requested" />
+                  <StatusBadge status="PENDING" label="Not requested" />
                 )}
               </div>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">

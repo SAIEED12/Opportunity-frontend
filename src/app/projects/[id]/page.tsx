@@ -4,12 +4,12 @@ import { notFound } from "next/navigation";
 import { CalendarClock, UserRound } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { formatDate, formatMoney, formatRelative, humanize } from "@/lib/format";
+import { formatDate, formatMoneyRange, formatRelative, humanize } from "@/lib/format";
 import { getSession } from "@/lib/session";
 import type { Project } from "@/lib/types";
 import { proposalAction } from "@/lib/actions/marketplace";
 import { ProposalForm } from "@/components/marketplace/proposal-form";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { ErrorState } from "@/components/ui/states";
 
 export const revalidate = 30;
@@ -47,12 +47,7 @@ export default async function ProjectDetailPage({
   const project = result.data;
   const isSeeker = session?.user.roles.includes("JOB_SEEKER") ?? false;
   const isOwner = session?.user.id === project.client?.id;
-  const budget =
-    project.budgetMin || project.budgetMax
-      ? `${formatMoney(project.budgetMin, project.currency)}${
-          project.budgetMax ? ` – ${formatMoney(project.budgetMax, project.currency)}` : "+"
-        }`
-      : "Negotiable";
+  const budget = formatMoneyRange(project.budgetMin, project.budgetMax, project.currency);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
@@ -68,8 +63,8 @@ export default async function ProjectDetailPage({
         <article>
           <header className="border-b border-border pb-5">
             <div className="flex flex-wrap items-center gap-2">
-              <StatusStamp status={project.status} />
-              <StatusStamp status={project.projectType} label={humanize(project.projectType)} />
+              <StatusBadge status={project.status} />
+              <StatusBadge status={project.projectType} label={humanize(project.projectType)} />
             </div>
             <h1 className="mt-3 text-4xl leading-tight text-ink">{project.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
@@ -128,7 +123,7 @@ export default async function ProjectDetailPage({
                   </p>
                   <Link
                     href={`/login?next=/projects/${project.id}`}
-                    className="inline-flex h-10 w-full items-center justify-center rounded-md bg-ink text-sm font-medium text-primary-foreground hover:bg-ink/90"
+                    className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90"
                   >
                     Log in to bid
                   </Link>

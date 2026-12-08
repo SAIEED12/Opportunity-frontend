@@ -65,7 +65,7 @@ export function JobForm({
           <Input
             id="location"
             name="location"
-            placeholder="Dhaka"
+            placeholder="City, Country or Remote"
             defaultValue={value("location")}
             aria-invalid={Boolean(state.fieldErrors?.location)}
           />

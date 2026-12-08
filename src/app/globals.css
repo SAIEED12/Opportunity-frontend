@@ -1,11 +1,14 @@
-@import "@fontsource-variable/oswald";
-@import "@fontsource-variable/public-sans";
-@import "@fontsource-variable/jetbrains-mono";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark styling is opt-in via a .dark ancestor; the site itself stays on the
+   warm off-white palette. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -31,10 +34,32 @@
   --color-crimson: var(--crimson);
   --color-moss: var(--moss);
   --color-paper: var(--paper);
+  --color-ink-fixed: var(--ink-fixed);
+  --color-pending: var(--pending);
+  --color-active: var(--active);
 
-  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Oswald Variable", "Arial Narrow", sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Consolas, monospace;
+
+  /* Type scale: hero, h2, h3, body, small, label. */
+  --text-hero: clamp(2.75rem, 6vw, 5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.03em;
+  --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.02em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.1em;
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -43,14 +68,21 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --shadow-soft: 0 1px 2px rgb(16 54 47 / 0.05), 0 6px 20px -12px rgb(16 54 47 / 0.2);
+  --shadow-lift: 0 2px 4px rgb(16 54 47 / 0.06), 0 18px 40px -20px rgb(16 54 47 / 0.35);
+  --shadow-panel: 0 1px 2px rgb(16 54 47 / 0.04), 0 24px 60px -32px rgb(16 54 47 / 0.4);
 }
 
 :root {
   --ink: #10362f;
+  --ink-fixed: #10362f;
   --paper: #f1f4ef;
   --marigold: #e3a13a;
   --crimson: #b8454c;
   --moss: #6e9c8a;
+  --pending: #8a5a10;
+  --active: #2f6b57;
 
   --background: #f1f4ef;
   --foreground: #14231f;
@@ -70,7 +102,9 @@
   --border: #d6ddd4;
   --input: #c9d2c8;
   --ring: #6e9c8a;
-  --radius: 0.5rem;
+  --radius: 0.75rem;
+
+  color-scheme: light;
 }
 
 @layer base {
@@ -79,20 +113,31 @@
   }
   html {
     font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);
+    line-height: 1.6;
+    caret-color: var(--ink);
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
     text-wrap: balance;
+  }
+  p {
+    max-width: 60ch;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   ::selection {
     background: var(--marigold);
-    color: var(--ink);
+    color: var(--ink-fixed);
   }
 }
 
@@ -101,40 +146,14 @@
   .eyebrow {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    letter-spacing: 0.14em;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  /* Ticket-stub card: left spine + dotted perforation. */
-  .stub {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--spine, var(--ink));
-    border-radius: var(--radius);
-  }
-  .stub::after {
-    content: "";
-    position: absolute;
-    inset-block: 0.75rem;
-    inset-inline-start: -7px;
-    border-left: 1px dotted color-mix(in srgb, var(--ink) 35%, transparent);
-  }
-
-  /* Rotated rubber-stamp badge. */
-  .stamp {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.15rem 0.45rem;
-    border: 1.5px double currentColor;
-    border-radius: 3px;
-    transform: rotate(-1.5deg);
+  /* Long-form copy stays readable at any viewport. */
+  .measure {
+    max-width: 60ch;
   }
 
   .grid-paper {
@@ -142,5 +161,45 @@
       linear-gradient(to right, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
       linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
     background-size: 28px 28px;
+  }
+
+  /* Lifts a card on hover without moving its neighbours. */
+  .card-lift {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Soft pulse for the LIVE dot. */
+  .live-dot {
+    animation: live-pulse 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--marigold) 55%, transparent);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--marigold) 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-lift:hover {
+    transform: none;
   }
 }

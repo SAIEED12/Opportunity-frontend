@@ -98,8 +98,8 @@ export function ProjectForm({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Currency" htmlFor="currency" hint="3 letters" error={state.fieldErrors?.currency}>
-          <Input id="currency" name="currency" maxLength={3} placeholder="BDT" defaultValue={value("currency") || "BDT"} />
+        <Field label="Currency" htmlFor="currency" hint="ISO code, e.g. USD" error={state.fieldErrors?.currency}>
+          <Input id="currency" name="currency" maxLength={3} placeholder="USD" defaultValue={value("currency")} />
         </Field>
         <Field label="Deadline" htmlFor="deadline" hint="Optional" error={state.fieldErrors?.deadline}>
           <Input id="deadline" name="deadline" type="date" defaultValue={value("deadline")} />

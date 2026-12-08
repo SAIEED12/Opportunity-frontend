@@ -9,7 +9,7 @@ import { getSession, primaryRole } from "@/lib/session";
 import type { ProfessionalProfile, PublicUser } from "@/lib/types";
 import { AccountForm } from "@/components/profile/account-form";
 import { ProfileForm } from "@/components/profile/profile-form";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -50,12 +50,12 @@ export default async function ProfilePage() {
             This is what employers see when you apply or send a proposal.
           </p>
         </div>
-        <StatusStamp status={role} label={humanize(role)} />
+        <StatusBadge status={role} label={humanize(role)} />
       </header>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.4fr]">
         <aside className="space-y-4">
-          <section className="stub overflow-hidden p-5">
+          <section className="rounded-lg border border-border bg-card overflow-hidden p-5">
             <div className="flex items-center gap-4">
               <span
                 aria-hidden

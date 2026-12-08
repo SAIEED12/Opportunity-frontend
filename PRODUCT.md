@@ -10,13 +10,13 @@ web
 
 A two-sided marketplace, with seekers and employers weighted equally (confirmed).
 
-- **Job seekers and freelancers** in Bangladesh looking for either a salaried role or a short-term brief. They browse two boards, apply or bid once, and want to know where each submission stands.
+- **Job seekers and freelancers** anywhere in the world looking for either a salaried role or a short-term brief. They browse two boards, apply or bid once, and want to know where each submission stands.
 - **Employers and clients** posting vacancies and project briefs. They manage an organization, publish listings, review applicants and proposals, and run the resulting work.
 - **Admins** moderating accounts and verifying organizations.
 
 ## Product Purpose
 
-One platform for jobs and freelance work in Bangladesh, so vacancies, projects and applications live on one board instead of scattered across group chats and personal networks. Success means both sides complete their loop: a seeker finds work and can trace it from application to decision, and an employer or client posts, reviews and hires without leaving the platform.
+One platform for jobs and freelance work worldwide, so vacancies, projects and applications live on one board instead of scattered across group chats and personal networks. Success means both sides complete their loop: a seeker finds work and can trace it from application to decision, and an employer or client posts, reviews and hires without leaving the platform.
 
 ## Positioning
 
@@ -46,7 +46,7 @@ A single board that carries both salaried vacancies and freelance briefs, with e
 ## Brand Commitments
 
 - Product name: **Opportunity** (shipped header, footer, metadata).
-- Voice: plain, direct, second person, locally grounded (Bangladesh); counts and statuses always come from the live API. Empty and error states state the absence plainly rather than dressing it up.
+- Voice: plain, direct, second person, globally neutral; counts and statuses always come from the live API. Empty and error states state the absence plainly rather than dressing it up.
 - No customer logos, testimonials, press or partner marks exist, and none may be invented.
 
 ## Evidence on Hand
@@ -61,4 +61,4 @@ A single board that carries both salaried vacancies and freelance briefs, with e
 2. **Every submission keeps its history.** Applications, proposals and milestones are judged by whether their status is legible at a glance and traceable over time.
 3. **Show only what is true.** Never fabricate names, counts, ratings or proof; when the API does not supply something, say so in the interface.
 4. **Verification is visible.** An unverified organization must read as unverified everywhere it appears.
-5. **Fit the local market.** Bangladesh-focused vocabulary, currencies and hiring patterns; do not import US/EU marketplace assumptions.
+5. **Stay globally neutral.** No country, region or currency is assumed anywhere in copy, labels or formatting; use each record's own currency and neutral location wording, and do not import any single market's hiring assumptions.

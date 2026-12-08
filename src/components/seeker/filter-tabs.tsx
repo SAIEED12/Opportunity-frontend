@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ export function FilterTabs({
             className={cn(
               "rounded-full border px-3 py-1 font-mono text-[11px] tracking-wider uppercase transition-colors",
               active
-                ? "border-ink bg-ink text-primary-foreground"
+                ? "border-ink bg-primary text-primary-foreground"
                 : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >

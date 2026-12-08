@@ -20,7 +20,7 @@ import { FilterTabs } from "@/components/seeker/filter-tabs";
 import { Alert } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Manage job" };
 
@@ -72,14 +72,14 @@ export default async function EmployerJobDetailPage({
       <header className="mt-3 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <StatusStamp status={job.status} />
-            <StatusStamp status={job.jobType} label={humanize(job.jobType)} />
+            <StatusBadge status={job.status} />
+            <StatusBadge status={job.jobType} label={humanize(job.jobType)} />
           </div>
           <h1 className="mt-2 text-4xl leading-tight text-ink">{job.title}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-4" />
-              {job.location ?? "Anywhere"}
+              {job.location ?? (job.jobType === "REMOTE" ? "Remote" : "Location not specified")}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CalendarClock className="size-4" />
@@ -101,7 +101,7 @@ export default async function EmployerJobDetailPage({
             <form action={publishJobAction.bind(null, job.id)}>
               <button
                 type="submit"
-                className="h-9 rounded-md bg-ink px-3 text-sm font-medium text-primary-foreground hover:bg-ink/90"
+                className="h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
               >
                 Publish
               </button>
@@ -182,7 +182,7 @@ export default async function EmployerJobDetailPage({
                         Applied {formatDateTime(application.createdAt)}
                       </p>
                     </div>
-                    <StatusStamp status={application.status} />
+                    <StatusBadge status={application.status} />
                   </div>
 
                   <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">

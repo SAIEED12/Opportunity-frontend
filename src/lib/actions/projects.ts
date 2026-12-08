@@ -16,7 +16,7 @@ function readProjectForm(formData: FormData) {
     projectType: String(formData.get("projectType") ?? "FIXED_PRICE"),
     budgetMin: String(formData.get("budgetMin") ?? ""),
     budgetMax: String(formData.get("budgetMax") ?? ""),
-    currency: String(formData.get("currency") ?? "BDT"),
+    currency: String(formData.get("currency") ?? ""),
     deadline: String(formData.get("deadline") ?? ""),
   };
 }

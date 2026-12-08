@@ -9,7 +9,7 @@ import { getSession } from "@/lib/session";
 import type { Job } from "@/lib/types";
 import { applyAction } from "@/lib/actions/marketplace";
 import { ApplyForm } from "@/components/marketplace/apply-form";
-import { StatusStamp } from "@/components/ui/status-stamp";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { ErrorState } from "@/components/ui/states";
 
 export const revalidate = 30;
@@ -61,8 +61,8 @@ export default async function JobDetailPage({
         <article>
           <header className="border-b border-border pb-5">
             <div className="flex flex-wrap items-center gap-2">
-              <StatusStamp status={job.status} />
-              <StatusStamp status={job.jobType} label={humanize(job.jobType)} />
+              <StatusBadge status={job.status} />
+              <StatusBadge status={job.jobType} label={humanize(job.jobType)} />
             </div>
             <h1 className="mt-3 text-4xl leading-tight text-ink">{job.title}</h1>
             <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
@@ -72,7 +72,7 @@ export default async function JobDetailPage({
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4" />
-                {job.location ?? "Anywhere"}
+                {job.location ?? (job.jobType === "REMOTE" ? "Remote" : "Location not specified")}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <CalendarClock className="size-4" />
@@ -92,7 +92,7 @@ export default async function JobDetailPage({
             <section className="mt-8 rounded-lg border border-border bg-card p-4">
               <p className="eyebrow text-muted-foreground">Posted by</p>
               <div className="mt-2 flex items-start gap-3">
-                <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-ink font-display text-lg text-primary-foreground">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[3px] bg-primary font-display text-lg text-primary-foreground">
                   {job.organization.name.slice(0, 1).toUpperCase()}
                 </span>
                 <div>
@@ -109,7 +109,7 @@ export default async function JobDetailPage({
                   )}
                 </div>
                 {job.organization.isVerified && (
-                  <span className="stamp ml-auto shrink-0 text-ink">Verified</span>
+                  <StatusBadge status="VERIFIED" className="ml-auto" />
                 )}
               </div>
             </section>
@@ -133,7 +133,7 @@ export default async function JobDetailPage({
                   </p>
                   <Link
                     href={`/login?next=/jobs/${job.id}`}
-                    className="inline-flex h-10 w-full items-center justify-center rounded-md bg-ink text-sm font-medium text-primary-foreground hover:bg-ink/90"
+                    className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground hover:bg-primary/90"
                   >
                     Log in to apply
                   </Link>

@@ -45,7 +45,7 @@ export function OrganizationForm({
         <Input
           id="name"
           name="name"
-          placeholder="TechCorp Bangladesh"
+          placeholder="Acme Studio"
           defaultValue={value("name")}
           aria-invalid={Boolean(state.fieldErrors?.name)}
         />
@@ -64,7 +64,7 @@ export function OrganizationForm({
           <Input
             id="location"
             name="location"
-            placeholder="Dhaka, Bangladesh"
+            placeholder="City, Country"
             defaultValue={value("location")}
           />
         </Field>

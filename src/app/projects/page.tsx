@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { SlidersHorizontal } from "lucide-react";
 
@@ -56,7 +56,7 @@ export default async function ProjectsPage({
           href="/jobs"
           className="text-sm font-medium text-ink underline-offset-4 hover:underline"
         >
-          Looking for a full-time role? →
+          Looking for a full-time role?
         </Link>
       </header>
 
@@ -80,7 +80,7 @@ export default async function ProjectsPage({
           type="number"
           min="0"
           defaultValue={minBudget}
-          placeholder="Min BDT"
+          placeholder="Min budget"
           aria-label="Minimum budget"
         />
         <Input
@@ -88,20 +88,20 @@ export default async function ProjectsPage({
           type="number"
           min="0"
           defaultValue={maxBudget}
-          placeholder="Max BDT"
+          placeholder="Max budget"
           aria-label="Maximum budget"
         />
         <div className="flex items-center gap-2">
           <button
             type="submit"
-            className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-md bg-ink px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-ink/90"
+            className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
             <SlidersHorizontal className="size-4" /> Filter
           </button>
           {hasFilters && (
             <Link
               href="/projects"
-              className="rounded-md border border-border px-3 py-2 text-xs text-muted-foreground hover:bg-muted"
+              className="rounded-md border border-border px-3 py-2.5 text-xs text-muted-foreground hover:bg-muted"
             >
               Reset
             </Link>

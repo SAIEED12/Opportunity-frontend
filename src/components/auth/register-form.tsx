@@ -68,7 +68,7 @@ export function RegisterForm() {
           id="fullName"
           name="fullName"
           autoComplete="name"
-          placeholder="Nusrat Jahan"
+          placeholder="John Doe"
           defaultValue={state.values?.fullName}
           aria-invalid={Boolean(state.fieldErrors?.fullName)}
         />
