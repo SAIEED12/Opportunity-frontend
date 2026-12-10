@@ -16,6 +16,7 @@ import {
 } from "@/lib/actions/employer";
 import { JobForm } from "@/components/employer/job-form";
 import { ApplicationReview } from "@/components/employer/application-review";
+import { MessageButton } from "@/components/messages/message-button";
 import { FilterTabs } from "@/components/seeker/filter-tabs";
 import { Alert } from "@/components/ui/alert";
 import { Pagination } from "@/components/ui/pagination";
@@ -185,11 +186,6 @@ export default async function EmployerJobDetailPage({
                     <StatusBadge status={application.status} />
                   </div>
 
-                  <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-                    The API does not return the applicant&apos;s name or email, so only the
-                    account id is shown.
-                  </p>
-
                   {application.coverLetter && (
                     <p className="mt-2 max-h-40 overflow-auto text-sm leading-relaxed whitespace-pre-line text-foreground/80">
                       {application.coverLetter}
@@ -205,6 +201,14 @@ export default async function EmployerJobDetailPage({
                       Resume link <ExternalLink className="size-3" />
                     </a>
                   )}
+
+                  <div className="mt-3 border-t border-dashed border-border pt-3">
+                    <MessageButton
+                      contextType="APPLICATION"
+                      contextId={application.id}
+                      label="Message applicant"
+                    />
+                  </div>
 
                   {!TERMINAL.has(application.status) && (
                     <ApplicationReview

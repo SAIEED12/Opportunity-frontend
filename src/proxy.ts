@@ -9,6 +9,7 @@ const PROTECTED: { prefix: string; roles?: string[] }[] = [
   { prefix: "/applications", roles: ["JOB_SEEKER"] },
   { prefix: "/proposals", roles: ["JOB_SEEKER"] },
   { prefix: "/engagements" },
+  { prefix: "/messages" },
   { prefix: "/organization" },
   { prefix: "/employer", roles: ["EMPLOYER", "ADMIN"] },
   { prefix: "/admin", roles: ["ADMIN"] },

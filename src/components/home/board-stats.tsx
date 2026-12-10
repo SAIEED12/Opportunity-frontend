@@ -137,8 +137,8 @@ export function BoardStats({
           </dl>
           <p className="mt-5 border-t border-dashed border-border pt-3 text-xs leading-relaxed text-muted-foreground">
             {total > 0
-              ? "Counts come from the live API. Guests can read everything; applying needs an account."
-              : "Counts come from the live API."}
+              ? "There are currently " + total + " open jobs and briefs on the board."
+              : "No open jobs or briefs yet. Be the first to post a brief and set the pace."}
           </p>
         </>
       )}

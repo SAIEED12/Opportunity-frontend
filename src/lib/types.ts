@@ -207,6 +207,39 @@ export interface ProfessionalProfile {
   updatedAt: string;
 }
 
+export type ConversationContextType = "APPLICATION" | "PROPOSAL" | "ENGAGEMENT";
+
+export interface ConversationParticipant {
+  id: string;
+  userId: string;
+  joinedAt: string;
+  lastReadAt: string | null;
+  user?: { id: string; fullName: string; role: Role };
+}
+
+export interface Conversation {
+  id: string;
+  contextType: ConversationContextType;
+  contextId: string;
+  applicationId: string | null;
+  proposalId: string | null;
+  engagementId: string | null;
+  lastMessageAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  participants: ConversationParticipant[];
+}
+
+export interface Message {
+  id: string;
+  conversationId: string;
+  senderUserId: string;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  sender?: { id: string; fullName: string; role: Role };
+}
+
 export type VerificationStatus = "PENDING" | "APPROVED" | "REJECTED";
 
 export interface VerificationRequest {

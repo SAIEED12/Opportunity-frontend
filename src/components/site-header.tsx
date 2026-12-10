@@ -35,6 +35,7 @@ export async function SiteHeader() {
               ]
             : []),
           { href: "/engagements", label: "Engagements" },
+          { href: "/messages", label: "Messages" },
         ]
       : [];
 

@@ -16,6 +16,7 @@ import {
 import { TermsForm } from "@/components/engagements/terms-form";
 import { MilestoneForm } from "@/components/engagements/milestone-form";
 import { ReviewForm } from "@/components/engagements/review-form";
+import { MessageButton } from "@/components/messages/message-button";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -300,6 +301,21 @@ export default async function EngagementDetailPage({
         </div>
 
         <aside className="space-y-4">
+          <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
+            <h2 className="text-xl text-ink">Messages</h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              One thread for this engagement, shared by the client and the
+              freelancer.
+            </p>
+            <div className="mt-3">
+              <MessageButton
+                contextType="ENGAGEMENT"
+                contextId={engagement.id}
+                label="Message counterpart"
+              />
+            </div>
+          </section>
+
           <section className="rounded-lg border border-border bg-card p-5">
             <h2 className="text-xl text-ink">Participants</h2>
             <dl className="mt-3 space-y-2 text-sm">

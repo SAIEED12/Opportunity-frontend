@@ -10,6 +10,7 @@ import type { Project, Proposal } from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
 import { closeProjectAction } from "@/lib/actions/projects";
 import { ProjectForm } from "@/components/employer/project-form";
+import { MessageButton } from "@/components/messages/message-button";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -151,6 +152,15 @@ export default async function EmployerProjectDetailPage({
                   <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-foreground/80">
                     {proposal.coverLetter}
                   </p>
+                  {proposal.status !== "WITHDRAWN" && (
+                    <div className="mt-3 border-t border-dashed border-border pt-3">
+                      <MessageButton
+                        contextType="PROPOSAL"
+                        contextId={proposal.id}
+                        label="Message freelancer"
+                      />
+                    </div>
+                  )}
                 </article>
               ))
             ) : (

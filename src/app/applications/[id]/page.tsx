@@ -10,6 +10,7 @@ import type { Application } from "@/lib/types";
 import { withdrawApplicationAction } from "@/lib/actions/seeker";
 import { StatusTimeline } from "@/components/seeker/status-timeline";
 import { WithdrawButton } from "@/components/seeker/withdraw-button";
+import { MessageButton } from "@/components/messages/message-button";
 import { ErrorState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
 
@@ -151,6 +152,21 @@ export default async function ApplicationDetailPage({
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
+            <h2 className="text-xl text-ink">Messages</h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              Ask a question or share an update. One thread stays attached to this
+              application.
+            </p>
+            <div className="mt-3">
+              <MessageButton
+                contextType="APPLICATION"
+                contextId={application.id}
+                label="Message about this application"
+              />
+            </div>
+          </section>
+
           <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
             <h2 className="text-xl text-ink">Withdraw</h2>
             {canWithdraw ? (

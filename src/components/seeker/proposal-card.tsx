@@ -4,6 +4,7 @@ import { formatDate, formatMoney, humanize } from "@/lib/format";
 import { withdrawProposalAction } from "@/lib/actions/seeker";
 import type { Proposal } from "@/lib/types";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { MessageButton } from "@/components/messages/message-button";
 import { WithdrawButton } from "@/components/seeker/withdraw-button";
 
 export function ProposalCard({ proposal }: { proposal: Proposal }) {
@@ -57,15 +58,22 @@ export function ProposalCard({ proposal }: { proposal: Proposal }) {
         </p>
       </details>
 
-      {canWithdraw && (
-        <div className="mt-3">
+      <div className="mt-3 flex flex-wrap items-start gap-2">
+        {proposal.status !== "WITHDRAWN" && (
+          <MessageButton
+            contextType="PROPOSAL"
+            contextId={proposal.id}
+            label="Message client"
+          />
+        )}
+        {canWithdraw && (
           <WithdrawButton
             action={withdrawProposalAction.bind(null, proposal.id)}
             label="Withdraw proposal"
             confirmText="Withdraw this proposal? The client will no longer see it as pending."
           />
-        </div>
-      )}
+        )}
+      </div>
     </article>
   );
 }
