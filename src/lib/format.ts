@@ -123,6 +123,27 @@ export function truncate(value: string, length = 160): string {
   return value.length > length ? `${value.slice(0, length).trimEnd()}…` : value;
 }
 
+/**
+ * Compact, locale-neutral activity stamp: "Just now", "12m ago", "3h ago",
+ * "2d ago", then a calendar date. Shared by the inbox and notification lists.
+ */
+export function formatRelativeTime(
+  value: string | Date | null | undefined,
+): string {
+  if (!value) return "—";
+  const date = toDate(value);
+  if (Number.isNaN(date.getTime())) return "—";
+
+  const minutes = Math.round((Date.now() - date.getTime()) / 60_000);
+  if (minutes < 1) return "Just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.round(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.round(hours / 24);
+  if (days < 7) return `${days}d ago`;
+  return formatDate(date);
+}
+
 export function initials(name: string | null | undefined): string {
   if (!name) return "?";
   return name

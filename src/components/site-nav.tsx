@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bell,
   ChevronDown,
   LayoutDashboard,
   LogOut,
@@ -14,6 +15,9 @@ import {
 
 import { cn } from "@/lib/utils";
 import { logoutAction } from "@/lib/actions/auth";
+import type { AppNotificationPreview } from "@/lib/types";
+import { MarkAllRead } from "@/components/notifications/mark-all-read";
+import { NotificationRow } from "@/components/notifications/notification-row";
 
 export interface NavItem {
   href: string;
@@ -34,18 +38,22 @@ function linkClass(active: boolean, size: "sm" | "lg" = "sm"): string {
   );
 }
 
-type OpenMenu = "work" | "account" | null;
+type OpenMenu = "work" | "account" | "bell" | null;
 
 export function SiteNav({
   user,
   roleLabel,
   primary,
   work,
+  notifications = [],
+  unreadCount = 0,
 }: {
   user: { email: string; name?: string } | null;
   roleLabel: string | null;
   primary: NavItem[];
   work: NavItem[];
+  notifications?: AppNotificationPreview[];
+  unreadCount?: number;
 }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -53,6 +61,7 @@ export function SiteNav({
   const [mobileOpen, setMobileOpen] = useState(false);
   const workRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
+  const bellRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
@@ -75,7 +84,8 @@ export function SiteNav({
       const target = event.target as Node;
       if (
         !workRef.current?.contains(target) &&
-        !accountRef.current?.contains(target)
+        !accountRef.current?.contains(target) &&
+        !bellRef.current?.contains(target)
       ) {
         setOpenMenu(null);
       }
@@ -194,6 +204,82 @@ export function SiteNav({
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          {user && (
+            <div className="relative" ref={bellRef}>
+              <button
+                type="button"
+                aria-label={
+                  unreadCount > 0
+                    ? `Notifications, ${unreadCount} unread`
+                    : "Notifications"
+                }
+                aria-expanded={openMenu === "bell"}
+                aria-controls="notifications-panel"
+                onClick={() =>
+                  setOpenMenu((menu) => (menu === "bell" ? null : "bell"))
+                }
+                className={cn(
+                  "relative grid size-11 place-items-center rounded-full border border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground transition-colors duration-150 hover:bg-primary-foreground/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marigold",
+                  openMenu === "bell" && "bg-primary-foreground/15",
+                )}
+              >
+                <Bell className="size-5" aria-hidden />
+                {unreadCount > 0 && (
+                  <span
+                    aria-hidden
+                    className="absolute top-1 right-1 grid h-4 min-w-4 place-items-center rounded-full bg-marigold px-1 font-mono text-[10px] leading-none font-semibold text-ink"
+                  >
+                    {unreadCount > 9 ? "9+" : unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {openMenu === "bell" && (
+                <div
+                  id="notifications-panel"
+                  className="fixed inset-x-4 top-[4.5rem] overflow-hidden rounded-lg border border-border bg-popover shadow-panel sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:w-[22rem]"
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2.5">
+                    <p className="text-sm font-medium text-ink">Notifications</p>
+                    {unreadCount > 0 && (
+                      <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] tracking-wide text-accent-foreground uppercase">
+                        {unreadCount} new
+                      </span>
+                    )}
+                  </div>
+
+                  {notifications.length > 0 ? (
+                    <div className="max-h-[min(24rem,60vh)] divide-y divide-border overflow-y-auto overscroll-contain">
+                      {notifications.slice(0, 4).map((notification) => (
+                        <NotificationRow
+                          key={notification.id}
+                          notification={notification}
+                          timeLabel={notification.timeLabel}
+                          compact
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="px-4 py-8 text-center text-sm text-muted-foreground">
+                      No notifications yet.
+                    </p>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2 border-t border-border px-3 py-2">
+                    {unreadCount > 0 ? <MarkAllRead variant="panel" /> : <span />}
+                    <Link
+                      href="/notifications"
+                      onClick={closeMenus}
+                      className="text-xs font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-ink"
+                    >
+                      View all
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {user ? (
             <div className="relative hidden md:block" ref={accountRef}>
               <button

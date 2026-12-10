@@ -55,6 +55,9 @@ function unwrap(json: RawJson | null) {
             page: Number(json.page ?? 1),
             limit: Number(json.limit ?? 10),
             totalPages: Number(json.totalPages ?? 1),
+            ...(typeof json.unreadCount === "number"
+              ? { unreadCount: json.unreadCount }
+              : {}),
           }
         : null);
     return { data: json.data, meta, message };

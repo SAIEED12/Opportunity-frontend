@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { ChevronRight, MessagesSquare } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatRelativeTime } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
 import type { Conversation } from "@/lib/types";
 import { pageParam, type RawSearchParams } from "@/lib/search-params";
@@ -38,15 +38,7 @@ function isUnread(conversation: Conversation, userId: string) {
 }
 
 function activity(conversation: Conversation) {
-  const stamp = conversation.lastMessageAt ?? conversation.createdAt;
-  const minutes = Math.round((Date.now() - new Date(stamp).getTime()) / 60_000);
-  if (minutes < 1) return "Just now";
-  if (minutes < 60) return `${minutes}m ago`;
-  const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
-  const days = Math.round(hours / 24);
-  if (days < 7) return `${days}d ago`;
-  return formatDate(stamp);
+  return formatRelativeTime(conversation.lastMessageAt ?? conversation.createdAt);
 }
 
 export default async function MessagesPage({

@@ -25,6 +25,7 @@ export interface ApiMeta {
   limit?: number;
   total?: number;
   totalPages?: number;
+  unreadCount?: number;
   [key: string]: unknown;
 }
 
@@ -238,6 +239,36 @@ export interface Message {
   createdAt: string;
   updatedAt: string;
   sender?: { id: string; fullName: string; role: Role };
+}
+
+export type NotificationType =
+  | "NEW_MESSAGE"
+  | "APPLICATION_SUBMITTED"
+  | "APPLICATION_STATUS_CHANGED"
+  | "PROPOSAL_SUBMITTED"
+  | "PROPOSAL_STATUS_CHANGED"
+  | "ENGAGEMENT_CREATED"
+  | "MILESTONE_UPDATED"
+  | "ENGAGEMENT_COMPLETED"
+  | "REVIEW_RECEIVED"
+  | "SYSTEM";
+
+/** Named without the DOM's global `Notification` in mind, for clarity. */
+export interface AppNotification {
+  id: string;
+  type: NotificationType;
+  title: string;
+  body: string;
+  referenceType: string | null;
+  referenceId: string | null;
+  isRead: boolean;
+  readAt: string | null;
+  createdAt: string;
+}
+
+/** A notification with its relative timestamp resolved on the server. */
+export interface AppNotificationPreview extends AppNotification {
+  timeLabel: string;
 }
 
 export type VerificationStatus = "PENDING" | "APPROVED" | "REJECTED";

@@ -1,5 +1,7 @@
 import { getSession, primaryRole } from "@/lib/session";
-import { humanize } from "@/lib/format";
+import { formatRelativeTime, humanize } from "@/lib/format";
+import { api } from "@/lib/api";
+import type { AppNotification, AppNotificationPreview } from "@/lib/types";
 import { SiteNav, type NavItem } from "@/components/site-nav";
 
 const PRIMARY: NavItem[] = [
@@ -11,7 +13,6 @@ const PRIMARY: NavItem[] = [
 export async function SiteHeader() {
   const session = await getSession();
   const role = session ? primaryRole(session.user.roles) : null;
-
   const work: NavItem[] =
     session && role
       ? [
@@ -39,6 +40,17 @@ export async function SiteHeader() {
         ]
       : [];
 
+  const result = session
+    ? await api<AppNotification[]>("/notifications?limit=4", { token: session.token })
+    : null;
+  const notifications: AppNotificationPreview[] = result?.ok
+    ? (result.data ?? []).map((notification) => ({
+        ...notification,
+        timeLabel: formatRelativeTime(notification.createdAt),
+      }))
+    : [];
+  const unreadCount = Number(result?.meta?.unreadCount ?? 0);
+
   return (
     <SiteNav
       user={
@@ -49,6 +61,8 @@ export async function SiteHeader() {
       roleLabel={role ? humanize(role) : null}
       primary={PRIMARY}
       work={work}
+      notifications={notifications}
+      unreadCount={unreadCount}
     />
   );
 }
