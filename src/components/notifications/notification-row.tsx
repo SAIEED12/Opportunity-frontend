@@ -15,7 +15,7 @@ export function NotificationRow({
   compact = false,
 }: {
   notification: AppNotification;
-  /** Precomputed on the server so SSR and hydration always agree. */
+ 
   timeLabel: string;
   compact?: boolean;
 }) {
