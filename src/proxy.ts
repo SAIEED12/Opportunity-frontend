@@ -11,6 +11,7 @@ const PROTECTED: { prefix: string; roles?: string[] }[] = [
   { prefix: "/engagements" },
   { prefix: "/messages" },
   { prefix: "/notifications" },
+  { prefix: "/saved", roles: ["JOB_SEEKER"] },
   { prefix: "/organization" },
   { prefix: "/employer", roles: ["EMPLOYER", "ADMIN"] },
   { prefix: "/admin", roles: ["ADMIN"] },

@@ -6,9 +6,11 @@ import { Building2, CalendarClock, MapPin } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatDate, formatRelative, humanize } from "@/lib/format";
 import { getSession } from "@/lib/session";
+import { findSavedOpportunity } from "@/lib/saved";
 import type { Job } from "@/lib/types";
 import { applyAction } from "@/lib/actions/marketplace";
 import { ApplyForm } from "@/components/marketplace/apply-form";
+import { SaveButton } from "@/components/marketplace/save-button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ErrorState } from "@/components/ui/states";
 
@@ -46,6 +48,10 @@ export default async function JobDetailPage({
 
   const job = result.data;
   const isSeeker = session?.user.roles.includes("JOB_SEEKER") ?? false;
+  const savedRow =
+    session && isSeeker && job.status === "OPEN"
+      ? await findSavedOpportunity(session.token, "JOB", job.id)
+      : null;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
@@ -153,6 +159,16 @@ export default async function JobDetailPage({
                 </p>
               )}
             </div>
+            {session && isSeeker && job.status === "OPEN" && (
+              <div className="mt-4 border-t border-dashed border-border pt-4">
+                <SaveButton
+                  targetType="JOB"
+                  targetId={job.id}
+                  savedId={savedRow?.id ?? null}
+                  returnPath={`/jobs/${job.id}`}
+                />
+              </div>
+            )}
           </div>
         </aside>
       </div>

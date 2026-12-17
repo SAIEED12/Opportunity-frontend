@@ -5,7 +5,14 @@ import { redirect } from "next/navigation";
 import { api } from "@/lib/api";
 import { formatDate, humanize } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
-import type { Application, Job, Organization, Project, Proposal } from "@/lib/types";
+import type {
+  Application,
+  Job,
+  Organization,
+  Project,
+  Proposal,
+  SavedOpportunity,
+} from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
 import { Alert } from "@/components/ui/alert";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -58,13 +65,21 @@ export default async function DashboardPage({
       { label: "Projects you posted", value: mine.length, href: "/employer/projects" },
     ];
   } else {
-    const [applications, proposals] = await Promise.all([
+    const [applications, proposals, saved] = await Promise.all([
       api<Application[]>("/applications/me", { token: session.token }),
       api<Proposal[]>("/proposals/me", { token: session.token }),
+      api<SavedOpportunity[]>("/saved-opportunities?limit=1", {
+        token: session.token,
+      }),
     ]);
     stats = [
       { label: "Applications", value: applications.data?.length ?? 0, href: "/applications" },
       { label: "Proposals sent", value: proposals.data?.length ?? 0, href: "/proposals" },
+      {
+        label: "Saved",
+        value: saved.meta?.total ?? saved.data?.length ?? 0,
+        href: "/saved",
+      },
     ];
   }
 
@@ -89,7 +104,9 @@ export default async function DashboardPage({
         <StatusBadge status={role} label={humanize(role)} />
       </header>
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2">
+      <section
+        className={`mt-6 grid gap-4 ${stats.length > 2 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+      >
         {stats.map((stat) => (
           <div key={stat.label} className="rounded-lg border border-border bg-card p-5">
             <p className="eyebrow text-muted-foreground">{stat.label}</p>

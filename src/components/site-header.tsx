@@ -20,6 +20,7 @@ export async function SiteHeader() {
             ? [
                 { href: "/applications", label: "Applications" },
                 { href: "/proposals", label: "Proposals" },
+                { href: "/saved", label: "Saved" },
               ]
             : []),
           ...(role === "EMPLOYER"

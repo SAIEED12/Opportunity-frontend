@@ -13,14 +13,16 @@ export function FilterTabs({
   paramName,
   current,
   options,
+  ariaLabel = "Filter by status",
 }: {
   basePath: string;
   paramName: string;
   current?: string;
   options: FilterOption[];
+  ariaLabel?: string;
 }) {
   return (
-    <nav aria-label="Filter by status" className="flex flex-wrap gap-1.5">
+    <nav aria-label={ariaLabel} className="flex flex-wrap gap-1.5">
       {options.map((option) => {
         const active = (current ?? "") === (option.value ?? "");
         const href = option.value

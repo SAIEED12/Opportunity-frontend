@@ -6,9 +6,11 @@ import { CalendarClock, UserRound } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatDate, formatMoneyRange, formatRelative, humanize } from "@/lib/format";
 import { getSession } from "@/lib/session";
+import { findSavedOpportunity } from "@/lib/saved";
 import type { Project } from "@/lib/types";
 import { proposalAction } from "@/lib/actions/marketplace";
 import { ProposalForm } from "@/components/marketplace/proposal-form";
+import { SaveButton } from "@/components/marketplace/save-button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ErrorState } from "@/components/ui/states";
 
@@ -47,6 +49,10 @@ export default async function ProjectDetailPage({
   const project = result.data;
   const isSeeker = session?.user.roles.includes("JOB_SEEKER") ?? false;
   const isOwner = session?.user.id === project.client?.id;
+  const canSave = Boolean(session && isSeeker && !isOwner && project.status === "OPEN");
+  const savedRow = canSave && session
+    ? await findSavedOpportunity(session.token, "PROJECT", project.id)
+    : null;
   const budget = formatMoneyRange(project.budgetMin, project.budgetMax, project.currency);
 
   return (
@@ -150,6 +156,16 @@ export default async function ProjectDetailPage({
                 </p>
               )}
             </div>
+            {canSave && (
+              <div className="mt-4 border-t border-dashed border-border pt-4">
+                <SaveButton
+                  targetType="PROJECT"
+                  targetId={project.id}
+                  savedId={savedRow?.id ?? null}
+                  returnPath={`/projects/${project.id}`}
+                />
+              </div>
+            )}
           </div>
         </aside>
       </div>

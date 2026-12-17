@@ -271,6 +271,49 @@ export interface AppNotificationPreview extends AppNotification {
   timeLabel: string;
 }
 
+export type SavedOpportunityTargetType = "JOB" | "PROJECT";
+
+export interface SavedJobSummary {
+  id: string;
+  title: string;
+  jobType: JobType;
+  location: string | null;
+  status: JobStatus;
+  deadline: string | null;
+  organizationId: string;
+  organization?: {
+    id: string;
+    name: string;
+    location: string | null;
+    isVerified: boolean;
+  };
+}
+
+export interface SavedProjectSummary {
+  id: string;
+  title: string;
+  projectType: ProjectType;
+  budgetMin: string | null;
+  budgetMax: string | null;
+  currency: string;
+  status: ProjectStatus;
+  deadline: string | null;
+  client?: {
+    id: string;
+    fullName: string;
+  };
+}
+
+/** Rows come from `GET /saved-opportunities` with a hydrated summary per target. */
+export interface SavedOpportunity {
+  id: string;
+  userId: string;
+  targetType: SavedOpportunityTargetType;
+  targetId: string;
+  createdAt: string;
+  opportunity: SavedJobSummary | SavedProjectSummary | null;
+}
+
 export type VerificationStatus = "PENDING" | "APPROVED" | "REJECTED";
 
 export interface VerificationRequest {
