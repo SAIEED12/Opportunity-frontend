@@ -110,6 +110,38 @@ export function formatMoneyRange(
   return "Budget not listed";
 }
 
+/**
+ * Month + year for date-only values ("YYYY-MM-DD") without a timezone shift,
+ * used by profile history entries.
+ */
+export function formatMonthYear(value: string | Date | null | undefined): string {
+  if (!value) return "";
+  const date =
+    typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)
+      ? new Date(`${value}T00:00:00Z`)
+      : toDate(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(LOCALE, {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+/** "Jan 2020 – Present", "Jan 2020 – Jun 2023", or a single date when partial. */
+export function formatDateRange(
+  start: string | Date | null | undefined,
+  end: string | Date | null | undefined,
+  current = false,
+): string {
+  const from = formatMonthYear(start);
+  const to = current ? "Present" : formatMonthYear(end);
+  if (from && to) return `${from} – ${to}`;
+  if (from) return from;
+  if (to) return `Until ${to}`;
+  return "";
+}
+
 export function humanize(value: string | null | undefined): string {
   if (!value) return "—";
   return value

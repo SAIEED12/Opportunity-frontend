@@ -208,6 +208,44 @@ export interface ProfessionalProfile {
   updatedAt: string;
 }
 
+export interface Experience {
+  id: string;
+  organization: string;
+  jobTitle: string;
+  employmentType: string | null;
+  location: string | null;
+  startDate: string;
+  endDate: string | null;
+  isCurrent: boolean;
+  description: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Education {
+  id: string;
+  institution: string;
+  degree: string;
+  fieldOfStudy: string | null;
+  startDate: string | null;
+  endDate: string | null;
+  grade: string | null;
+  description: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PortfolioItem {
+  id: string;
+  title: string;
+  description: string | null;
+  projectUrl: string | null;
+  repositoryUrl: string | null;
+  technologies: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type ConversationContextType = "APPLICATION" | "PROPOSAL" | "ENGAGEMENT";
 
 export interface ConversationParticipant {

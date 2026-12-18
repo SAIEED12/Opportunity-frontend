@@ -6,9 +6,19 @@ import { BadgeCheck, Mail, MapPin } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatDate, humanize, initials } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
-import type { ProfessionalProfile, PublicUser } from "@/lib/types";
+import type {
+  Education,
+  Experience,
+  PortfolioItem,
+  ProfessionalProfile,
+  PublicUser,
+} from "@/lib/types";
 import { AccountForm } from "@/components/profile/account-form";
+import { EducationSection } from "@/components/profile/education-section";
+import { ExperienceSection } from "@/components/profile/experience-section";
+import { PortfolioSection } from "@/components/profile/portfolio-section";
 import { ProfileForm } from "@/components/profile/profile-form";
+import { Alert } from "@/components/ui/alert";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "Profile" };
@@ -21,7 +31,17 @@ interface UserResponse {
   user?: PublicUser;
 }
 
-export default async function ProfilePage() {
+const DELETED_LABELS: Record<string, string> = {
+  experience: "Experience deleted.",
+  education: "Education deleted.",
+  portfolio: "Portfolio item deleted.",
+};
+
+export default async function ProfilePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ deleted?: string; itemError?: string }>;
+}) {
   const session = await getSession();
   if (!session) redirect("/login?next=/profile");
 
@@ -40,6 +60,26 @@ export default async function ProfilePage() {
   const hasProfile = profileResult.ok && profileResult.data !== null;
   const profile = profileResult.data;
 
+  const [experienceResult, educationResult, portfolioResult] = hasProfile
+    ? await Promise.all([
+        api<Experience[]>("/profiles/me/experiences", { token: session.token }),
+        api<Education[]>("/profiles/me/educations", { token: session.token }),
+        api<PortfolioItem[]>("/profiles/me/portfolio", { token: session.token }),
+      ])
+    : [null, null, null];
+
+  const experiences = experienceResult?.ok ? (experienceResult.data ?? []) : [];
+  const educations = educationResult?.ok ? (educationResult.data ?? []) : [];
+  const portfolioItems = portfolioResult?.ok ? (portfolioResult.data ?? []) : [];
+  const sectionsError =
+    hasProfile &&
+    [experienceResult, educationResult, portfolioResult].some(
+      (result) => result !== null && !result.ok,
+    );
+
+  const params = await searchParams;
+  const deletedLabel = params.deleted ? DELETED_LABELS[params.deleted] : undefined;
+
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
@@ -52,6 +92,17 @@ export default async function ProfilePage() {
         </div>
         <StatusBadge status={role} label={humanize(role)} />
       </header>
+
+      {deletedLabel && (
+        <Alert tone="success" className="mt-4">
+          {deletedLabel}
+        </Alert>
+      )}
+      {params.itemError && (
+        <Alert tone="error" className="mt-4">
+          {params.itemError}
+        </Alert>
+      )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.4fr]">
         <aside className="space-y-4">
@@ -93,11 +144,10 @@ export default async function ProfilePage() {
           </section>
 
           <section className="rounded-lg border border-dashed border-ink/20 bg-card/70 p-4">
-            <p className="eyebrow text-muted-foreground">Not in this build</p>
+            <p className="eyebrow text-muted-foreground">Outside this build</p>
             <p className="mt-1.5 text-xs leading-relaxed text-foreground/70">
-              Skills, work experience, education and portfolio pieces have no API in the
-              current backend, so they are not shown here. Headline, bio, location and
-              resume link are the fields the API stores.
+              Skills have no API in the current backend yet, so they are not shown here.
+              Everything else on this page is stored by the API.
             </p>
             <Link
               href="/dashboard"
@@ -133,6 +183,25 @@ export default async function ProfilePage() {
               />
             </div>
           </section>
+
+          {sectionsError && (
+            <Alert tone="warning">
+              Some profile sections could not be loaded. Refresh to try again.
+            </Alert>
+          )}
+
+          {hasProfile ? (
+            <>
+              <ExperienceSection items={experiences} />
+              <EducationSection items={educations} />
+              <PortfolioSection items={portfolioItems} />
+            </>
+          ) : (
+            <section className="rounded-lg border border-dashed border-border bg-card/60 p-5 text-sm text-muted-foreground">
+              Experience, education and portfolio sections unlock as soon as your
+              professional profile is created.
+            </section>
+          )}
 
           <section className="rounded-lg border border-border bg-card p-5 shadow-sm">
             <h2 className="text-xl text-ink">Account details</h2>

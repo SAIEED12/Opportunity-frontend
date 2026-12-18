@@ -85,6 +85,76 @@ export const profileSchema = z.object({
     .optional(),
 });
 
+const optionalUrlLine = (max: number) =>
+  z.union([z.literal(""), z.url("Enter a full URL (https://…).").max(max)]).optional();
+
+export const experienceSchema = z
+  .object({
+    organization: z.string().trim().min(1, "Organization is required.").max(150),
+    jobTitle: z.string().trim().min(1, "Job title is required.").max(150),
+    employmentType: z.string().trim().max(50, "Keep this under 50 characters.").optional(),
+    location: z.string().trim().max(150, "Keep the location under 150 characters.").optional(),
+    startDate: z.string().trim().min(1, "Pick a start date."),
+    endDate: z.string().trim().optional(),
+    isCurrent: z.boolean(),
+    description: z.string().trim().optional(),
+  })
+  .superRefine((values, ctx) => {
+    if (values.isCurrent && values.endDate) {
+      ctx.addIssue({
+        path: ["endDate"],
+        code: "custom",
+        message: "Current roles cannot have an end date.",
+      });
+    }
+    if (!values.isCurrent && values.endDate && values.endDate < values.startDate) {
+      ctx.addIssue({
+        path: ["endDate"],
+        code: "custom",
+        message: "End date cannot be earlier than start date.",
+      });
+    }
+  });
+
+export const educationSchema = z
+  .object({
+    institution: z.string().trim().min(1, "Institution is required.").max(200),
+    degree: z.string().trim().min(1, "Degree is required.").max(150),
+    fieldOfStudy: z.string().trim().max(150, "Keep this under 150 characters.").optional(),
+    startDate: z.string().trim().optional(),
+    endDate: z.string().trim().optional(),
+    grade: z.string().trim().max(50, "Keep this under 50 characters.").optional(),
+    description: z.string().trim().optional(),
+  })
+  .superRefine((values, ctx) => {
+    if (values.startDate && values.endDate && values.endDate < values.startDate) {
+      ctx.addIssue({
+        path: ["endDate"],
+        code: "custom",
+        message: "End date cannot be earlier than start date.",
+      });
+    }
+  });
+
+export const portfolioSchema = z.object({
+  title: z.string().trim().min(1, "Title is required.").max(200),
+  description: z.string().trim().optional(),
+  projectUrl: optionalUrlLine(500),
+  repositoryUrl: optionalUrlLine(500),
+  technologies: z
+    .string()
+    .trim()
+    .optional()
+    .refine((value) => {
+      if (!value) return true;
+      const items = value
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      return items.length <= 30 && items.every((item) => item.length <= 50);
+    }, "Use at most 30 technologies, each under 50 characters."),
+});
+
 export const accountSchema = z.object({
   fullName: z.string().trim().min(2, "Name must be at least 2 characters.").max(150),
   email: z.email("Enter a valid email address.").max(255),
