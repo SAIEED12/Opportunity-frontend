@@ -246,6 +246,25 @@ export interface PortfolioItem {
   updatedAt: string;
 }
 
+/** Public shape returned by GET /profiles/public/:userId. */
+export interface PublicProfile {
+  user: {
+    id: string;
+    fullName: string;
+    createdAt: string;
+  };
+  profile: {
+    headline: string | null;
+    bio: string | null;
+    location: string | null;
+    createdAt: string;
+    updatedAt: string;
+    experiences: Experience[];
+    educations: Education[];
+    portfolioItems: PortfolioItem[];
+  } | null;
+}
+
 export type ConversationContextType = "APPLICATION" | "PROPOSAL" | "ENGAGEMENT";
 
 export interface ConversationParticipant {

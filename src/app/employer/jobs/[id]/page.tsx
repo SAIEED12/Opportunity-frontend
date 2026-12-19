@@ -187,7 +187,18 @@ export default async function EmployerJobDetailPage({
                         {initials(application.applicant?.fullName)}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-medium text-ink">{applicantName}</p>
+                        {application.applicant ? (
+                          <Link
+                            href={`/profiles/${application.applicant.id}`}
+                            className="inline-block max-w-full truncate font-medium text-ink underline-offset-4 hover:underline"
+                          >
+                            {applicantName}
+                          </Link>
+                        ) : (
+                          <p className="truncate font-medium text-ink">
+                            {applicantName}
+                          </p>
+                        )}
                         {applicantEmail && (
                           <p className="truncate text-xs text-muted-foreground">
                             {applicantEmail}

@@ -90,7 +90,15 @@ export default async function ProfilePage({
             This is what employers see when you apply or send a proposal.
           </p>
         </div>
-        <StatusBadge status={role} label={humanize(role)} />
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href={`/profiles/${session.user.id}`}
+            className="inline-flex h-11 items-center rounded-md border border-border bg-card px-4 text-sm font-medium text-ink transition-colors hover:bg-muted"
+          >
+            View public profile
+          </Link>
+          <StatusBadge status={role} label={humanize(role)} />
+        </div>
       </header>
 
       {deletedLabel && (

@@ -136,7 +136,12 @@ export default async function EmployerProjectDetailPage({
                 <article key={proposal.id} className="rounded-md border border-border bg-background p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-medium text-ink">{proposal.freelancer.fullName}</p>
+                      <Link
+                        href={`/profiles/${proposal.freelancer.id}`}
+                        className="font-medium text-ink underline-offset-4 hover:underline"
+                      >
+                        {proposal.freelancer.fullName}
+                      </Link>
                       <p className="font-mono text-[11px] text-muted-foreground">
                         {formatDateTime(proposal.createdAt)}
                       </p>
