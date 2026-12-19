@@ -34,7 +34,13 @@ function locationLabel(job: Job): string {
   return job.location?.trim() || "Location not specified";
 }
 
-export function JobCard({ job }: { job: Job }) {
+export function JobCard({
+  job,
+  showOrganization = true,
+}: {
+  job: Job;
+  showOrganization?: boolean;
+}) {
   const organization = job.organization;
   return (
     <article className="card-lift group flex flex-col rounded-xl border border-border bg-card p-5 shadow-soft hover:border-ink/20">
@@ -48,15 +54,19 @@ export function JobCard({ job }: { job: Job }) {
       </div>
 
       <div className="mt-2 flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-        <CompanyMark
-          name={organization?.name}
-          logo={organization?.logo}
-          className="size-6 shrink-0"
-        />
-        <span className="truncate font-medium text-ink/80">
-          {organization?.name ?? "Organization"}
-        </span>
-        <span aria-hidden>·</span>
+        {showOrganization && (
+          <>
+            <CompanyMark
+              name={organization?.name}
+              logo={organization?.logo}
+              className="size-6 shrink-0"
+            />
+            <span className="truncate font-medium text-ink/80">
+              {organization?.name ?? "Organization"}
+            </span>
+            <span aria-hidden>·</span>
+          </>
+        )}
         <span className="inline-flex min-w-0 items-center gap-1">
           <MapPin className="size-3.5 shrink-0" aria-hidden />
           <span className="truncate">{locationLabel(job)}</span>
@@ -151,11 +161,18 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export function OrganizationCard({ organization }: { organization: Organization }) {
   return (
-    <article className="card-lift rounded-lg border border-border bg-card p-5 shadow-soft">
+    <article className="card-lift group flex flex-col rounded-lg border border-border bg-card p-5 shadow-soft hover:border-ink/20">
       <div className="flex items-start gap-3">
         <CompanyMark name={organization.name} logo={organization.logo} />
         <div className="min-w-0">
-          <h3 className="truncate text-h3 leading-tight text-ink">{organization.name}</h3>
+          <h3 className="truncate text-h3 leading-tight text-ink">
+            <Link
+              href={`/organizations/${organization.id}`}
+              className="underline-offset-4 hover:underline"
+            >
+              {organization.name}
+            </Link>
+          </h3>
           <p className="mt-0.5 truncate text-xs text-muted-foreground">
             {organization.industry ?? "Organization"}
             {organization.location ? ` · ${organization.location}` : ""}
@@ -172,6 +189,22 @@ export function OrganizationCard({ organization }: { organization: Organization 
           {organization.description}
         </p>
       )}
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-border pt-3">
+        <span className="font-mono text-[11px] text-muted-foreground">
+          {organization.isVerified ? "Verified employer" : "Organization profile"}
+        </span>
+        <Link
+          href={`/organizations/${organization.id}`}
+          aria-label={`View ${organization.name}`}
+          className="inline-flex items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:underline"
+        >
+          View organization
+          <ArrowUpRight
+            className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </Link>
+      </div>
     </article>
   );
 }

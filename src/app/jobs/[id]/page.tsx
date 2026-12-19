@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Building2, CalendarClock, MapPin } from "lucide-react";
+import { Building2, CalendarClock, MapPin, ArrowUpRight } from "lucide-react";
 
 import { api } from "@/lib/api";
 import { formatDate, formatRelative, humanize } from "@/lib/format";
@@ -102,7 +102,14 @@ export default async function JobDetailPage({
                   {job.organization.name.slice(0, 1).toUpperCase()}
                 </span>
                 <div>
-                  <h2 className="text-lg leading-tight text-ink">{job.organization.name}</h2>
+                  <h2 className="text-lg leading-tight text-ink">
+                    <Link
+                      href={`/organizations/${job.organization.id}`}
+                      className="underline-offset-4 hover:underline"
+                    >
+                      {job.organization.name}
+                    </Link>
+                  </h2>
                   <p className="text-xs text-muted-foreground">
                     {[job.organization.industry, job.organization.location]
                       .filter(Boolean)
@@ -113,6 +120,13 @@ export default async function JobDetailPage({
                       {job.organization.description}
                     </p>
                   )}
+                  <Link
+                    href={`/organizations/${job.organization.id}`}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:underline"
+                  >
+                    View organization
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </Link>
                 </div>
                 {job.organization.isVerified && (
                   <StatusBadge status="VERIFIED" className="ml-auto" />
