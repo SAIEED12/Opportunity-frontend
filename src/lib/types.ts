@@ -122,7 +122,7 @@ export interface Application {
   jobId: string;
   job?: Job;
   applicantId: string;
-  applicant?: { id: string; fullName: string; email: string };
+  applicant?: { id: string; fullName: string; email?: string };
   status: ApplicationStatus;
   resumeUrl: string | null;
   coverLetter: string | null;

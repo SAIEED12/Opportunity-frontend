@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { CalendarClock, ExternalLink, MapPin, Users } from "lucide-react";
 
 import { api } from "@/lib/api";
-import { dateInputValue, formatDate, formatDateTime, humanize } from "@/lib/format";
+import { dateInputValue, formatDate, formatDateTime, humanize, initials } from "@/lib/format";
 import { normalizeJob } from "@/lib/normalize";
 import { getSession } from "@/lib/session";
 import type { Application, Job } from "@/lib/types";
@@ -169,55 +169,70 @@ export default async function EmployerJobDetailPage({
                 description={applications.message}
               />
             ) : applications.data && applications.data.length > 0 ? (
-              applications.data.map((application) => (
-                <article
-                  key={application.id}
-                  className="rounded-md border border-border bg-background p-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <p className="font-medium text-ink">
-                        Applicant #{application.applicantId.slice(0, 8)}
-                      </p>
-                      <p className="font-mono text-[11px] text-muted-foreground">
-                        Applied {formatDateTime(application.createdAt)}
-                      </p>
+              applications.data.map((application) => {
+                const applicantName =
+                  application.applicant?.fullName?.trim() ||
+                  `Applicant #${application.applicantId.slice(0, 8)}`;
+                const applicantEmail = application.applicant?.email?.trim();
+                return (
+                  <article
+                    key={application.id}
+                    className="rounded-md border border-border bg-background p-4"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        aria-hidden
+                        className="grid size-9 shrink-0 place-items-center rounded-full border border-primary/10 bg-primary/10 font-mono text-[11px] font-semibold text-primary"
+                      >
+                        {initials(application.applicant?.fullName)}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-ink">{applicantName}</p>
+                        {applicantEmail && (
+                          <p className="truncate text-xs text-muted-foreground">
+                            {applicantEmail}
+                          </p>
+                        )}
+                        <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">
+                          Applied {formatDateTime(application.createdAt)}
+                        </p>
+                      </div>
+                      <StatusBadge status={application.status} />
                     </div>
-                    <StatusBadge status={application.status} />
-                  </div>
 
-                  {application.coverLetter && (
-                    <p className="mt-2 max-h-40 overflow-auto text-sm leading-relaxed whitespace-pre-line text-foreground/80">
-                      {application.coverLetter}
-                    </p>
-                  )}
-                  {application.resumeUrl && (
-                    <a
-                      href={application.resumeUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:underline"
-                    >
-                      Resume link <ExternalLink className="size-3" />
-                    </a>
-                  )}
+                    {application.coverLetter && (
+                      <p className="mt-2 max-h-40 overflow-auto text-sm leading-relaxed whitespace-pre-line text-foreground/80">
+                        {application.coverLetter}
+                      </p>
+                    )}
+                    {application.resumeUrl && (
+                      <a
+                        href={application.resumeUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-ink underline-offset-4 hover:underline"
+                      >
+                        Resume link <ExternalLink className="size-3" />
+                      </a>
+                    )}
 
-                  <div className="mt-3 border-t border-dashed border-border pt-3">
-                    <MessageButton
-                      contextType="APPLICATION"
-                      contextId={application.id}
-                      label="Message applicant"
-                    />
-                  </div>
+                    <div className="mt-3 border-t border-dashed border-border pt-3">
+                      <MessageButton
+                        contextType="APPLICATION"
+                        contextId={application.id}
+                        label="Message applicant"
+                      />
+                    </div>
 
-                  {!TERMINAL.has(application.status) && (
-                    <ApplicationReview
-                      applicationId={application.id}
-                      status={application.status}
-                    />
-                  )}
-                </article>
-              ))
+                    {!TERMINAL.has(application.status) && (
+                      <ApplicationReview
+                        applicationId={application.id}
+                        status={application.status}
+                      />
+                    )}
+                  </article>
+                );
+              })
             ) : (
               <EmptyState
                 title={applicationStatus ? "No applicants with that status" : "No applicants yet"}
