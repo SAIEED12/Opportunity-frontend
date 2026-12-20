@@ -6,13 +6,13 @@ import { redirect } from "next/navigation";
 import { api } from "@/lib/api";
 import type { FormState } from "@/lib/form-state";
 import { getSession } from "@/lib/session";
-import type { AppNotification, Application, Session } from "@/lib/types";
+import type { AppNotification, Application, Proposal, Session } from "@/lib/types";
 
 /**
  * Notifications reference several kinds of records, and the backend does not
- * always carry the id the frontend can route with. Milestone and review
- * notifications only know their own id, so they land on the engagements list
- * until the API points them at the parent engagement.
+ * always carry the id the frontend can route with. New milestone and review
+ * notifications point at their engagement; older rows only know their own id,
+ * so they still fall back to the engagements list.
  */
 async function destinationFor(
   notification: AppNotification,
@@ -38,10 +38,18 @@ async function destinationFor(
       const jobId = application.ok ? application.data?.job?.id : undefined;
       return jobId ? `/employer/jobs/${jobId}` : "/employer/jobs";
     }
-    case "PROPOSAL":
-      return session.user.roles.includes("EMPLOYER")
-        ? "/employer/projects"
-        : "/proposals";
+    case "PROPOSAL": {
+      if (!session.user.roles.includes("EMPLOYER")) return "/proposals";
+
+      // Employers manage proposals from the project page; resolve it first.
+      const proposal = await api<Proposal>(`/proposals/${referenceId}`, {
+        token: session.token,
+      });
+      const projectId = proposal.ok ? proposal.data?.project?.id : undefined;
+      return projectId
+        ? `/employer/projects/${projectId}`
+        : "/employer/projects";
+    }
     case "MILESTONE":
     case "REVIEW":
       return "/engagements";
