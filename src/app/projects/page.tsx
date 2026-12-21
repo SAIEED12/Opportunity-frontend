@@ -26,7 +26,11 @@ export default async function ProjectsPage({
   const page = pageParam(sp.page);
   const limit = 9;
 
-  const query = new URLSearchParams({ page: String(page), limit: String(limit) });
+  const query = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+    status: "OPEN",
+  });
   if (q) query.set("q", q);
   if (pricingType) query.set("pricingType", pricingType);
   if (minBudget) query.set("minBudget", minBudget);

@@ -49,6 +49,8 @@ export default async function ProjectDetailPage({
   const project = result.data;
   const isSeeker = session?.user.roles.includes("JOB_SEEKER") ?? false;
   const isOwner = session?.user.id === project.client?.id;
+  const canManage = isOwner || (session?.user.roles.includes("ADMIN") ?? false);
+  if (project.status === "DRAFT" && !canManage) notFound();
   const canSave = Boolean(session && isSeeker && !isOwner && project.status === "OPEN");
   const savedRow = canSave && session
     ? await findSavedOpportunity(session.token, "PROJECT", project.id)

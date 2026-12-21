@@ -7,23 +7,16 @@ import { api } from "@/lib/api";
 import { formatDate, formatMoneyRange, humanize } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
 import type { Project } from "@/lib/types";
-import { param, type RawSearchParams } from "@/lib/search-params";
 import { ProjectForm } from "@/components/employer/project-form";
-import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 export const metadata: Metadata = { title: "My projects" };
 
-export default async function EmployerProjectsPage({
-  searchParams,
-}: {
-  searchParams: RawSearchParams;
-}) {
+export default async function EmployerProjectsPage() {
   const session = await getSession();
   if (!session) redirect("/login?next=/employer/projects");
 
-  const sp = await searchParams;
   const role = primaryRole(session.user.roles);
   const result = await api<Project[]>("/projects?limit=100", { token: session.token });
   const all = result.data ?? [];
@@ -49,15 +42,6 @@ export default async function EmployerProjectsPage({
           Organization
         </Link>
       </header>
-
-      <div className="mt-4 space-y-3">
-        {param(sp.created) === "1" && <Alert tone="success">Project brief created.</Alert>}
-        <Alert tone="warning" title="Projects stay in draft">
-          The current API has no way to publish a project, so these briefs cannot receive
-          proposals yet. They are listed publicly as drafts, and the bidding panel is hidden
-          until a project is open.
-        </Alert>
-      </div>
 
       <details className="mt-6 rounded-lg border border-border bg-card p-5">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-lg font-semibold text-ink marker:content-none">
@@ -120,7 +104,7 @@ export default async function EmployerProjectsPage({
         ) : (
           <EmptyState
             title="No project briefs yet"
-            description="Post a brief above. It is saved as a draft until the API gains a publish route."
+            description="Post a brief above. It is saved as a draft until you publish it."
           />
         )}
       </div>

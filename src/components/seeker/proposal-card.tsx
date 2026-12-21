@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CalendarClock, UserRound } from "lucide-react";
 
 import { formatDate, formatMoney, humanize } from "@/lib/format";
@@ -7,7 +8,13 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { MessageButton } from "@/components/messages/message-button";
 import { WithdrawButton } from "@/components/seeker/withdraw-button";
 
-export function ProposalCard({ proposal }: { proposal: Proposal }) {
+export function ProposalCard({
+  proposal,
+  engagementId,
+}: {
+  proposal: Proposal;
+  engagementId?: string | null;
+}) {
   const project = proposal.project;
   const canWithdraw = proposal.status === "SUBMITTED";
 
@@ -59,6 +66,14 @@ export function ProposalCard({ proposal }: { proposal: Proposal }) {
       </details>
 
       <div className="mt-3 flex flex-wrap items-start gap-2">
+        {proposal.status === "ACCEPTED" && engagementId && (
+          <Link
+            href={`/engagements/${engagementId}`}
+            className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Open engagement
+          </Link>
+        )}
         {proposal.status !== "WITHDRAWN" && (
           <MessageButton
             contextType="PROPOSAL"

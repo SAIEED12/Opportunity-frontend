@@ -48,6 +48,7 @@ export async function createProjectAction(
   const session = await getSession();
   if (!session) redirect("/login?next=/employer/projects");
 
+  const publish = formData.get("publish") === "1";
   const values = readProjectForm(formData);
   const parsed = projectSchema.safeParse(values);
   if (!parsed.success) {
@@ -60,7 +61,7 @@ export async function createProjectAction(
     body: projectPayload(parsed.data),
   });
 
-  if (!result.ok) {
+  if (!result.ok || !result.data?.id) {
     return {
       error: result.message,
       fieldErrors: firstFieldErrors(result.fieldErrors),
@@ -68,9 +69,26 @@ export async function createProjectAction(
     };
   }
 
+  const projectId = result.data.id;
+  if (publish) {
+    const published = await api(`/projects/${projectId}/publish`, {
+      method: "PATCH",
+      token: session.token,
+    });
+    if (!published.ok) {
+      redirect(
+        `/employer/projects/${projectId}?error=${encodeURIComponent(
+          `Draft saved, but publishing failed: ${published.message}`,
+        )}`,
+      );
+    }
+  }
+
   revalidatePath("/employer/projects");
   revalidatePath("/projects");
-  redirect("/employer/projects?created=1");
+  redirect(
+    `/employer/projects/${projectId}?${publish ? "published" : "created"}=1`,
+  );
 }
 
 export async function updateProjectAction(
@@ -127,4 +145,77 @@ export async function closeProjectAction(
       ? `/employer/projects/${projectId}?closed=1`
       : `/employer/projects/${projectId}?error=${encodeURIComponent(result.message)}`,
   );
+}
+
+export async function publishProjectAction(
+  projectId: string,
+  _formData: FormData,
+): Promise<void> {
+  void _formData;
+  const session = await getSession();
+  if (!session) redirect(`/login?next=/employer/projects/${projectId}`);
+
+  const result = await api(`/projects/${projectId}/publish`, {
+    method: "PATCH",
+    token: session.token,
+  });
+
+  revalidatePath("/employer/projects");
+  revalidatePath(`/employer/projects/${projectId}`);
+  revalidatePath("/projects");
+  redirect(
+    result.ok
+      ? `/employer/projects/${projectId}?published=1`
+      : `/employer/projects/${projectId}?error=${encodeURIComponent(result.message)}`,
+  );
+}
+
+export async function acceptProposalAction(
+  projectId: string,
+  proposalId: string,
+  _prev: FormState,
+  _formData: FormData,
+): Promise<FormState> {
+  void _prev;
+  void _formData;
+  const session = await getSession();
+  if (!session) redirect(`/login?next=/employer/projects/${projectId}`);
+
+  const result = await api(
+    `/projects/${projectId}/proposals/${proposalId}/accept`,
+    { method: "PATCH", token: session.token },
+  );
+
+  if (!result.ok) return { error: result.message };
+
+  revalidatePath(`/employer/projects/${projectId}`);
+  revalidatePath("/employer/projects");
+  revalidatePath("/proposals");
+  revalidatePath("/engagements");
+  revalidatePath("/notifications");
+  redirect(`/employer/projects/${projectId}?accepted=1`);
+}
+
+export async function declineProposalAction(
+  projectId: string,
+  proposalId: string,
+  _prev: FormState,
+  _formData: FormData,
+): Promise<FormState> {
+  void _prev;
+  void _formData;
+  const session = await getSession();
+  if (!session) redirect(`/login?next=/employer/projects/${projectId}`);
+
+  const result = await api(
+    `/projects/${projectId}/proposals/${proposalId}/reject`,
+    { method: "PATCH", token: session.token },
+  );
+
+  if (!result.ok) return { error: result.message };
+
+  revalidatePath(`/employer/projects/${projectId}`);
+  revalidatePath("/proposals");
+  revalidatePath("/notifications");
+  redirect(`/employer/projects/${projectId}?declined=1`);
 }

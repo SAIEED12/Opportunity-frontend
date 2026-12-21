@@ -6,10 +6,14 @@ import { CalendarClock, ExternalLink, UserRound } from "lucide-react";
 import { api } from "@/lib/api";
 import { dateInputValue, formatDate, formatDateTime, formatMoney, humanize } from "@/lib/format";
 import { getSession, primaryRole } from "@/lib/session";
-import type { Project, Proposal } from "@/lib/types";
+import type { Engagement, Project, Proposal } from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
-import { closeProjectAction } from "@/lib/actions/projects";
+import {
+  closeProjectAction,
+  publishProjectAction,
+} from "@/lib/actions/projects";
 import { ProjectForm } from "@/components/employer/project-form";
+import { ProposalDecision } from "@/components/employer/proposal-decision";
 import { MessageButton } from "@/components/messages/message-button";
 import { Alert } from "@/components/ui/alert";
 import { EmptyState, ErrorState } from "@/components/ui/states";
@@ -29,9 +33,10 @@ export default async function EmployerProjectDetailPage({
   if (!session) redirect(`/login?next=/employer/projects/${id}`);
 
   const sp = await searchParams;
-  const [projectResult, proposalsResult] = await Promise.all([
+  const [projectResult, proposalsResult, engagementsResult] = await Promise.all([
     api<Project>(`/projects/${id}`),
     api<Proposal[]>(`/projects/${id}/proposals`, { token: session.token }),
+    api<Engagement[]>("/engagements", { token: session.token }),
   ]);
 
   if (projectResult.status === 404) notFound();
@@ -64,6 +69,9 @@ export default async function EmployerProjectDetailPage({
 
   const error = param(sp.error);
   const proposals = proposalsResult.data ?? [];
+  const engagements = engagementsResult.data ?? [];
+  const engagementFor = (proposalId: string) =>
+    engagements.find((engagement) => engagement.proposalId === proposalId);
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
@@ -100,25 +108,55 @@ export default async function EmployerProjectDetailPage({
           </p>
         </div>
 
-        {project.status !== "CLOSED" && (
-          <form action={closeProjectAction.bind(null, project.id)}>
-            <button
-              type="submit"
-              className="h-9 rounded-md border border-border bg-card px-3 text-sm font-medium hover:bg-muted"
-            >
-              Close project
-            </button>
-          </form>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {project.status === "DRAFT" && (
+            <form action={publishProjectAction.bind(null, project.id)}>
+              <button
+                type="submit"
+                className="h-9 rounded-md bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                Publish
+              </button>
+            </form>
+          )}
+          {project.status !== "CLOSED" && (
+            <form action={closeProjectAction.bind(null, project.id)}>
+              <button
+                type="submit"
+                className="h-9 rounded-md border border-border bg-card px-3 text-sm font-medium hover:bg-muted"
+              >
+                Close project
+              </button>
+            </form>
+          )}
+        </div>
       </header>
 
       <div className="mt-4 space-y-3">
         {error && <Alert tone="error">{error}</Alert>}
+        {param(sp.created) === "1" && (
+          <Alert tone="success">
+            Project brief created as a draft. Publish it to start taking proposals.
+          </Alert>
+        )}
+        {param(sp.published) === "1" && (
+          <Alert tone="success">Project published. It is now open for proposals.</Alert>
+        )}
+        {param(sp.accepted) === "1" && (
+          <Alert tone="success">
+            Proposal accepted. An engagement was created and the freelancer was notified.
+          </Alert>
+        )}
+        {param(sp.declined) === "1" && (
+          <Alert tone="info">Proposal declined. The freelancer was notified.</Alert>
+        )}
         {param(sp.closed) === "1" && <Alert tone="info">Project closed.</Alert>}
-        <Alert tone="warning" title="Publishing is not available">
-          The API cannot move a project out of DRAFT, and proposals require an open project.
-          Accepting or declining bids is therefore disabled here.
-        </Alert>
+        {project.status === "DRAFT" && (
+          <Alert tone="info" title="This brief is still a draft">
+            Drafts are hidden from the public board and cannot receive proposals.
+            Publish it when the brief is ready.
+          </Alert>
+        )}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
@@ -158,12 +196,27 @@ export default async function EmployerProjectDetailPage({
                     {proposal.coverLetter}
                   </p>
                   {proposal.status !== "WITHDRAWN" && (
-                    <div className="mt-3 border-t border-dashed border-border pt-3">
+                    <div className="mt-3 space-y-3 border-t border-dashed border-border pt-3">
                       <MessageButton
                         contextType="PROPOSAL"
                         contextId={proposal.id}
                         label="Message freelancer"
                       />
+                      {proposal.status === "SUBMITTED" && project.status === "OPEN" && (
+                        <ProposalDecision
+                          projectId={project.id}
+                          proposalId={proposal.id}
+                          freelancerName={proposal.freelancer.fullName}
+                        />
+                      )}
+                      {proposal.status === "ACCEPTED" && engagementFor(proposal.id) && (
+                        <Link
+                          href={`/engagements/${engagementFor(proposal.id)?.id}`}
+                          className="inline-flex text-sm font-medium text-ink underline-offset-4 hover:underline"
+                        >
+                          Open engagement →
+                        </Link>
+                      )}
                     </div>
                   )}
                 </article>

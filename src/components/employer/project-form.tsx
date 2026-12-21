@@ -106,6 +106,18 @@ export function ProjectForm({
         </Field>
       </div>
 
+      {mode === "create" && (
+        <label className="flex items-start gap-2 rounded-md border border-border bg-card px-3 py-2 text-sm">
+          <input type="checkbox" name="publish" value="1" className="mt-0.5" />
+          <span>
+            <span className="font-medium text-ink">Publish immediately</span>
+            <span className="mt-0.5 block text-xs text-muted-foreground">
+              Otherwise it is saved as a draft and stays off the public board.
+            </span>
+          </span>
+        </label>
+      )}
+
       <SubmitButton pendingLabel="Saving…">
         {mode === "create" ? "Create project" : "Save changes"}
       </SubmitButton>

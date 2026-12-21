@@ -9,10 +9,10 @@ import { getSession } from "@/lib/session";
 import type { AppNotification, Application, Proposal, Session } from "@/lib/types";
 
 /**
- * Notifications reference several kinds of records, and the backend does not
- * always carry the id the frontend can route with. New milestone and review
- * notifications point at their engagement; older rows only know their own id,
- * so they still fall back to the engagements list.
+ * Notifications reference several kinds of records. Milestone, review and
+ * engagement notifications point at their engagement; proposal notifications
+ * point at the proposal, which employers resolve to the owning project.
+ * Older rows only know their own id, so they still fall back to a list page.
  */
 async function destinationFor(
   notification: AppNotification,

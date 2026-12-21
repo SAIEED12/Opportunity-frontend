@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 
 import { api } from "@/lib/api";
 import { getSession } from "@/lib/session";
-import type { Proposal } from "@/lib/types";
+import type { Engagement, Proposal } from "@/lib/types";
 import { param, type RawSearchParams } from "@/lib/search-params";
 import { ProposalCard } from "@/components/seeker/proposal-card";
 import { FilterTabs } from "@/components/seeker/filter-tabs";
@@ -28,8 +28,14 @@ export default async function ProposalsPage({
   const submitted = param(sp.submitted) === "1";
   const withdrawn = param(sp.withdrawn) === "1";
 
-  const result = await api<Proposal[]>("/proposals/me", { token: session.token });
+  const [result, engagementsResult] = await Promise.all([
+    api<Proposal[]>("/proposals/me", { token: session.token }),
+    api<Engagement[]>("/engagements", { token: session.token }),
+  ]);
   const proposals = result.data ?? [];
+  const engagements = engagementsResult.data ?? [];
+  const engagementFor = (proposalId: string) =>
+    engagements.find((engagement) => engagement.proposalId === proposalId);
   const counts = new Map<string, number>();
   for (const proposal of proposals) {
     counts.set(proposal.status, (counts.get(proposal.status) ?? 0) + 1);
@@ -90,7 +96,11 @@ export default async function ProposalsPage({
         ) : visible.length > 0 ? (
           <div className="grid gap-4 md:grid-cols-2">
             {visible.map((proposal) => (
-              <ProposalCard key={proposal.id} proposal={proposal} />
+              <ProposalCard
+                key={proposal.id}
+                proposal={proposal}
+                engagementId={engagementFor(proposal.id)?.id ?? null}
+              />
             ))}
           </div>
         ) : (
